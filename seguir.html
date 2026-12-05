@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12253f">
+<title>Seguí tu flete · Mini Fletes 1702</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly, reassuring status for a client waiting for their delivery
+   IDEA the Mini Fletes 1702 poster laid over a live street map
+   PICTURE the map, full screen, with the branded van moving on it
+   COLOUR white card, brand navy #12253f, brand red #e31b23, WhatsApp green for the one action
+   TYPE Montserrat 800 italic + Barlow
+   LAYOUT map fills the screen; one card pinned at the bottom (phone) or bottom-left (laptop) */
+html,body{height:100%;margin:0}
+*{box-sizing:border-box;min-width:0}
+body{font:16px/1.45 Barlow,system-ui,sans-serif;color:#12253f;background:#e9edf5}
+#map{position:fixed;inset:0;background:#dfe5ef}
+.card{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:500;background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(10,20,50,.28);max-width:460px;overflow:hidden}
+@media(min-width:700px){.card{left:24px;right:auto;bottom:24px;width:420px}}
+.hd{background:#12253f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:4px solid #e31b23}
+.hd .b{display:flex;align-items:center;gap:10px}
+.hd img{width:54px;background:#fff;border-radius:8px;padding:3px}
+h1{font:italic 800 20px/1 Montserrat,system-ui,sans-serif;text-transform:uppercase;margin:0}
+.st{font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+.bd{padding:14px 16px 16px}
+.big{font:italic 800 24px/1.15 Montserrat,system-ui,sans-serif;margin:0 0 6px}
+.rt{color:#46506a}
+.upd{font-size:15px;color:#46506a;margin-top:6px}
+.upd.warn{color:#c3121a}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font:600 16px Barlow,system-ui,sans-serif;text-decoration:none;border:1px solid #cfd6e4;color:#12253f;background:#fff;cursor:pointer}
+.btn.wa{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.btn:focus-visible{outline:3px solid #e31b23;outline-offset:2px}
+.van{filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.msg{position:fixed;inset:0;z-index:600;display:grid;place-items:center;text-align:center;padding:24px;background:#12253f;color:#fff;font-size:18px}
+.msg[hidden]{display:none}
+.msg div{max-width:360px}
+.msg img{width:140px;background:#fff;border-radius:12px;padding:8px;margin-bottom:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map" role="img" aria-label="Mapa con la ubicación de la camioneta"></div>
+<div class="card">
+  <div class="hd"><div class="b"><img src="logo.png" alt=""><h1>Mini Fletes 1702</h1></div><span class="st" id="st">Cargando…</span></div>
+  <div class="bd">
+    <p class="big" id="hola">Seguí tu flete</p>
+    <div class="rt" id="rt"></div>
+    <div class="upd" id="upd">Conectando con la camioneta…</div>
+    <div class="acts" id="acts"></div>
+  </div>
+</div>
+<div class="msg" id="msg" hidden><div><img src="logo.png" alt="Logo de Mini Fletes 1702"><p id="msgt"></p></div></div>
+
+<script src="firebase-config.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const tok=location.hash.slice(1).replace(/[^a-f0-9]/gi,'');
+const showMsg=t=>{$('#msgt').textContent=t;$('#msg').hidden=false};
+const ago=ts=>{const s=Math.max(0,Math.round((Date.now()-ts)/1000));return s<60?'hace '+s+' segundos':s<3600?'hace '+Math.round(s/60)+' min':'hace más de una hora'};
+const wa=t=>{let d=String(t||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('0'))d=d.slice(1);if(!d.startsWith('54'))d='549'+d;return'https://wa.me/'+d};
+const VAN='<svg width="62" height="40" viewBox="0 0 62 40"><ellipse cx="32" cy="38" rx="28" ry="2.5" fill="#000" opacity=".3"/><path d="M2 12Q2 5 9 5H40Q46 5 50 11L58 22Q60 25 60 29V34H2Z" fill="#12253f"/><path d="M6 22L34 22L29 27H2V24Z" fill="#e31b23"/><path d="M42 10H47L54 21H42Z" fill="#9db0e6"/><path d="M8 10H38V19H8Z" fill="#24375a"/><circle cx="15" cy="34" r="6" fill="#111"/><circle cx="15" cy="34" r="2.5" fill="#bbb"/><circle cx="48" cy="34" r="6" fill="#111"/><circle cx="48" cy="34" r="2.5" fill="#bbb"/></svg>';
+let map=null,mk=null,ring=null,D=null,follow=true;
+function initMap(){if(map||!window.L)return;map=L.map('map',{zoomControl:false}).setView([-34.6037,-58.4416],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);L.control.zoom({position:'topright'}).addTo(map);map.on('dragstart',()=>{follow=false;draw()})}
+function draw(){const d=D;if(!d)return;
+  const nom=String(d.nombre||'').trim();$('#hola').textContent=nom?'¡Hola '+nom+'!':'Seguí tu flete';
+  $('#rt').textContent=[d.origen,d.destino].filter(Boolean).join(' → ');
+  const acts=[];const w=wa(d.tel);
+  if(!d.activo){$('#st').textContent='Entregado';const u=$('#upd');u.className='upd';u.textContent=d.fin?'El viaje terminó '+ago(d.fin)+'. ¡Gracias por elegirnos!':'Este seguimiento ya terminó.';if(mk){map.removeLayer(mk);mk=null}if(ring){map.removeLayer(ring);ring=null}}
+  else{const has=d.lat!=null&&d.lng!=null&&d.ts;const stale=has&&Date.now()-d.ts>180000;
+    const st=$('#st');st.textContent='';if(has&&!stale){const dot=document.createElement('span');dot.className='dot';st.append(dot)}st.append('En camino');
+    const u=$('#upd');u.className='upd'+(stale?' warn':'');u.textContent=!has?'Esperando la primera ubicación de la camioneta…':stale?'Sin señal de la camioneta desde '+ago(d.ts)+'. Puede estar pasando por una zona sin cobertura.':'Ubicación actualizada '+ago(d.ts)+'.';
+    if(has&&map){const p=[d.lat,d.lng];if(!mk){mk=L.marker(p,{icon:L.divIcon({className:'van',html:VAN,iconSize:[62,40],iconAnchor:[31,36]}),keyboard:false}).addTo(map);ring=L.circle(p,{radius:Math.max(15,d.acc||0),color:'#e31b23',weight:1,fillOpacity:.08}).addTo(map);map.setView(p,15)}else{mk.setLatLng(p);ring.setLatLng(p).setRadius(Math.max(15,d.acc||0));if(follow)map.panTo(p)}}
+    if(has&&!follow)acts.push('<button class="btn" id="cen">Seguir la camioneta</button>')}
+  if(w)acts.push('<a class="btn wa" href="'+w+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a>');
+  $('#acts').innerHTML=acts.join('');const c=$('#cen');if(c)c.onclick=()=>{follow=true;if(mk)map.panTo(mk.getLatLng());draw()}}
+async function start(){
+  if(!tok){showMsg('El link está incompleto. Pedinos que te lo reenviemos por WhatsApp.');return}
+  initMap();
+  const C=window.FIREBASE_CONFIG||{};if(!C.apiKey||/PEGAR/.test(C.apiKey)){showMsg('La app todavía no está configurada.');return}
+  const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js')]);
+  const db=F.getFirestore(A.initializeApp(C));
+  F.onSnapshot(F.doc(db,'seguimiento',tok),s=>{if(!s.exists()){showMsg('Este link de seguimiento no existe o ya venció.');return}D=s.data();$('#msg').hidden=true;draw()},()=>showMsg('No se pudo cargar el seguimiento. Revisá tu conexión y recargá la página.'));
+  setInterval(draw,10000)}
+start().catch(()=>showMsg('No se pudo cargar el seguimiento. Revisá tu conexión y recargá la página.'));
+}
+</script>
+</body>
+</html>

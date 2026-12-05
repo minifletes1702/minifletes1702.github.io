@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12253f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Mini Fletes 1702</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for a one-van freight business
+   IDEA the Mini Fletes 1702 poster: navy, red diagonal stripes, heavy italic lettering
+   PICTURE the odometer plus the road ahead, with pins where each service falls due
+   COLOUR white, brand navy #12253f, brand red #e31b23
+   TYPE Montserrat 800 italic + Barlow Condensed + Barlow
+   LAYOUT blue band (title, odometer, road), month figures, tabs, view; phone: stacked, tabs at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1422);--ink:light-dark(#12253f,#e8edf6);--mut:light-dark(#566079,#9aa6bd);--line:light-dark(#dde2ec,#24324d);--blue:light-dark(#12253f,#2c4b80);--red0:#e31b23;--tint:light-dark(#eef1f7,#16233a);--yel:light-dark(#fff3b0,#3a3412);--yelink:light-dark(#584800,#f2e391);--red:light-dark(#cf2338,#ff6475);--grn:light-dark(#11743b,#53d38f);--card:light-dark(#fff,#13203a);--blt:light-dark(#12253f,#9db0e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cd{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-family:Montserrat,system-ui,sans-serif;font-style:italic;font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--blue)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e31b23;outline-offset:1px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:var(--red);border-color:var(--red)}.btn.sm{min-height:40px;padding:0 12px;font-size:15px}
+.mut{color:var(--mut)}.nw{white-space:nowrap}.r{text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;color:#12253f;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;left:-60px;top:-60px;width:220px;height:220px;background:linear-gradient(135deg,#12253f 0 50%,transparent 50%);pointer-events:none}
+.top::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;background:linear-gradient(225deg,transparent 0 30%,#e31b23 30% 40%,transparent 40% 52%,#12253f 52% 60%,transparent 60%);pointer-events:none}
+.th{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-block:18px 16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:clamp(92px,13vw,150px);height:auto;display:block}
+.top h1{font:italic 800 clamp(28px,4.6vw,46px)/1 Montserrat,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#12253f}
+.tagl{font:italic 800 clamp(12px,1.6vw,16px)/1.2 Montserrat,system-ui,sans-serif;text-transform:uppercase;margin-top:6px;color:#12253f}
+.tagl b{color:#e31b23}
+.th .sub{font-size:14px;color:#4a5670;margin-top:4px}
+.odo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dg{display:flex;gap:3px;background:#12253f;padding:6px;border-radius:8px}
+.dg span{width:clamp(24px,3.6vw,34px);height:clamp(38px,5.6vw,50px);display:grid;place-items:center;background:linear-gradient(#24375a,#0b1729 50%,#24375a);color:#fff;font:700 clamp(26px,4vw,38px)/1 "Barlow Condensed",system-ui,sans-serif;border-radius:3px}
+.dg span.u{background:linear-gradient(#ff3b42,#c3121a 50%,#ff3b42)}
+.odo small{display:block;font-size:14px;color:#4a5670}
+.top .btn{background:#fff;color:#12253f;border-color:#12253f}
+.rd{background:#12253f;color:#fff;border-bottom:5px solid #e31b23}
+.road{position:relative;height:140px}.road svg{position:absolute;inset:0;width:100%;height:100%}
+.road text{font:600 13px Barlow,sans-serif}
+.status{font-size:14px;padding:4px 0 10px;opacity:.9}
+@media(max-width:900px){.top::after{width:110px;height:110px;right:-30px;top:-30px}}
+@media(max-width:600px){.top::before{width:110px;height:110px;left:-45px;top:-45px}.top::after{display:none}.top h1{font-size:23px}.brand{gap:10px}.brand img{width:72px}.tagl{font-size:11px}}
+</style>
+<header class="top">
+  <div class="wrap th">
+    <div class="brand">
+      <img src="logo.png" alt="Logo de Mini Fletes 1702">
+      <div>
+        <h1 id="t-mod">Mini Fletes 1702</h1>
+        <div class="tagl">Fletes <b>·</b> Mudanzas <b>·</b> Repartos</div>
+        <div class="sub" id="t-sub">Renault Kangoo 2014</div>
+      </div>
+    </div>
+    <div class="odo">
+      <div class="dg" id="odo" aria-label="Kilometraje"></div>
+      <div><small>km actuales</small><button class="btn sm" data-a="km">Actualizar km</button></div>
+    </div>
+  </div>
+</header>
+<div class="rd">
+  <div class="wrap">
+    <div class="road" id="road"><svg id="roadsvg" role="img" aria-label="Kilometraje y próximos services"></svg></div>
+    <div class="status" id="st">Cargando datos…</div>
+  </div>
+</div>
+
+<style>
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0 4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--line)}
+.fg{padding:12px 16px 14px 0}
+.fg b{display:block;font:700 clamp(26px,3.4vw,34px)/1.1 "Barlow Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mut)}
+.fg.gan b{color:var(--grn)}.fg.gan.neg b{color:var(--red)}.fg.deb b{color:var(--red)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{font:700 19px "Barlow Condensed",system-ui,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 12px 9px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tabs button.on{color:var(--ink);border-color:var(--red0)}
+.tabs .sm{display:none}
+.tabs i{font-style:normal;background:var(--red);color:#fff;border-radius:10px;font:600 12px Barlow;padding:1px 7px}
+@media(max-width:700px){.tabs{position:fixed;bottom:0;left:0;right:0;top:auto;border-top:1px solid var(--line);border-bottom:0;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom,0px)}.tabs .lg{display:none}.tabs .sm{display:inline}.tabs button{flex:1 1 0;justify-content:center;font-size:13.5px;padding:10px 0;gap:2px;border-bottom:0;border-top:3px solid transparent}.tabs button.on{border-top-color:var(--red0)}body{padding-bottom:80px}}
+</style>
+<div class="wrap">
+  <div class="qbar">
+    <h2 id="mesT" style="font-size:clamp(20px,2.6vw,24px)">Este mes</h2>
+    <div class="qa"><button class="btn pri" data-a="nv">+ Viaje</button><button class="btn" data-a="ng">+ Gasto</button><button class="btn" id="inst" hidden data-a="inst">Instalar app</button></div>
+  </div>
+  <div class="figs" id="figs"></div>
+  <nav class="tabs" id="tabs">
+    <button data-v="agenda">Agenda</button><button data-v="viajes">Viajes</button><button data-v="clientes">Clientes</button><button data-v="gastos">Gastos</button><button data-v="camioneta"><span class="lg">Camioneta</span><span class="sm">Kangoo</span> <i id="nAl" hidden></i></button><button data-v="resumen">Resumen</button>
+  </nav>
+</div>
+
+<style>
+main{padding-top:20px;padding-bottom:48px}
+.sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.sh h2{font-size:clamp(22px,3vw,27px)}.sh:first-child{margin-top:0}
+.day{font:700 18px "Barlow Condensed",system-ui,sans-serif;color:var(--mut);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+.tk{display:grid;grid-template-columns:94px minmax(0,1fr);gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;position:relative}
+.tk .hr{font:700 34px/1 "Barlow Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--blt)}
+.tk .hr small{display:block;font:500 13px Barlow;color:var(--mut);margin-top:4px}
+.tk h3{font-size:22px}.tk .rt{margin:2px 0}.tk .ln{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--mut)}
+.tk .ln b{color:var(--ink);font-weight:600}
+.tk .ac{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.stamp{position:absolute;top:12px;right:14px;border:2px solid var(--red);color:var(--red);font:700 15px "Barlow Condensed",system-ui,sans-serif;padding:2px 8px;border-radius:4px;transform:rotate(-4deg)}
+.stamp.ok{border-color:var(--grn);color:var(--grn)}.stamp.go{border-color:var(--blt);color:var(--blt)}
+.tk.go{border:2px solid var(--blt);background:var(--tint)}
+.tk .live{display:block;font-weight:600;color:var(--blt);margin-top:4px}
+.tk .live::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--grn);margin-right:6px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.howto{background:var(--yel);color:var(--yelink);border-radius:8px;padding:10px 12px;font-size:15px;margin:0}
+.howto ol{margin:4px 0 0;padding-left:20px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mut)}
+.empty .btn{margin-top:10px}
+.al{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:20px;font-size:15px;background:var(--yel);color:var(--yelink)}
+.chip.bad{background:var(--red);color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 36px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tk{grid-template-columns:62px minmax(0,1fr);padding:12px}.tk .hr{font-size:26px}.tk .ac{grid-column:1/-1}.stamp{position:static;justify-self:start;grid-column:1/-1;order:-1}}
+</style>
+<main class="wrap" id="view"></main>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.cc h3{font-size:22px}.cc .mut{font-size:15px}
+.cc .nums{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin-top:4px}.cc .nums b{font-variant-numeric:tabular-nums}.cc .nums .dbt{color:var(--red)}
+.cc .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea{font:16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--mut) 55%,transparent);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+.flt input,.flt select{width:auto;flex:1 1 150px}
+textarea{min-height:70px;resize:vertical}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;color:var(--mut);text-align:left;font-size:14px;border-bottom:1px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600;border-bottom:0}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--tint)}
+.tag.hecho{background:color-mix(in srgb,var(--grn) 18%,transparent)}.tag.cancelado{text-decoration:line-through;color:var(--mut)}
+.tag.encamino{background:var(--blt);color:var(--bg)}.tag.debe{background:var(--red);color:#fff}
+.bars .row{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:5px 0}
+.bars .tr{height:14px;background:var(--tint);border-radius:3px;overflow:hidden}
+.bars .tr div{height:100%;background:var(--blue)}
+.bars .tr div.rd{background:var(--red)}
+.bars .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sv h3{font-size:20px}.sv .meter{grid-column:1/-1;height:10px;border-radius:5px;background:var(--tint);overflow:hidden}
+.sv .meter div{height:100%;background:var(--blue)}.sv.soon .meter div{background:#e2b100}.sv.bad .meter div{background:var(--red)}
+.sv .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;align-self:start}
+.sv .s{font-weight:600}.sv.bad .s{color:var(--red)}.sv.soon .s{color:var(--yelink)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:4px 0 6px}
+.kv div{background:var(--tint);border-radius:8px;padding:10px 12px}.kv b{display:block;font:700 26px/1.1 "Barlow Condensed",system-ui,sans-serif;white-space:nowrap}.kv span{font-size:14px;color:var(--mut)}
+.mb2 .row{grid-template-columns:5.5em minmax(0,1fr) max-content}
+.mb2 .tr{height:10px;margin:2px 0}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}.stack tfoot tr{border:0}}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,12,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
+.ov[hidden]{display:none}
+.modal{background:var(--bg);color:var(--ink);border-radius:14px;width:min(620px,100%);padding:20px;border-top:8px solid var(--red0)}
+.modal h2{font-size:24px;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fl{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mut)}.fl.w{grid-column:1/-1}
+.mact{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.mact .sp{flex:1}
+.err{color:var(--red);font-size:15px;margin-top:8px;min-height:1em}
+@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;font-size:15px;max-width:90vw}
+.toast[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding:16px 0 24px;font-size:14px;color:var(--mut)}
+</style>
+<div class="ov" id="ov" hidden><form class="modal" id="mf" novalidate><h2 id="mt"></h2><div id="mb"></div><div class="err" id="merr"></div><div class="mact"><button type="button" class="btn danger" id="mdel" hidden>Borrar</button><span class="sp"></span><button type="button" class="btn" id="mcan">Cancelar</button><button class="btn pri" id="mok">Guardar</button></div></form></div>
+<div class="toast" id="toast" hidden></div>
+<style>
+.login{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:linear-gradient(135deg,#12253f 0 28%,#e31b23 28% 31%,#fff 31% 69%,#e31b23 69% 72%,#12253f 72%)}
+.lbox{background:#fff;color:#12253f;border-radius:16px;padding:24px;width:min(380px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25);display:grid;gap:12px}
+.lbox img{width:150px;margin:0 auto}.lbox h1{font:italic 800 28px/1 Montserrat,system-ui,sans-serif;text-transform:uppercase;text-align:center}
+.lbox input{background:#fff;color:#12253f}.lbox .btn{width:100%;justify-content:center}
+.foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+</style>
+<div class="login" id="login" hidden><form class="lbox" id="lf"><img src="logo.png" alt="Logo de Mini Fletes 1702"><h1>Mini Fletes 1702</h1><label class="fl"><span>Email</span><input id="lemail" type="email" autocomplete="username" required></label><label class="fl"><span>Contraseña</span><input id="lpass" type="password" autocomplete="current-password" required></label><div class="err" id="lerr"></div><button class="btn pri">Entrar</button><button type="button" class="btn" id="lolv">Olvidé mi contraseña</button></form></div>
+<footer class="wrap foot"><div>Para instalarla en el celu: abrila en Chrome, tocá el menú ⋮ y elegí <b>Instalar app</b> (o Agregar a pantalla principal). Funciona sin señal: lo que cargues se sube solo cuando vuelve internet.</div><div><span id="who"></span> <button class="btn sm" id="logout" hidden>Cerrar sesión</button></div></footer>
+
+<script src="firebase-config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return new Date(y||2000,(m||1)-1,d||1)};
+const mes=s=>String(s||'').slice(0,7);
+const money=n=>'$ '+Math.round(+n||0).toLocaleString('es-AR');
+const num=n=>Math.round(+n||0).toLocaleString('es-AR');
+const N=s=>{if(s===''||s==null)return null;const v=Number(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)?v:null};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const mesNom=m=>{const [y,mm]=m.split('-').map(Number);return MESES[mm-1]+' '+y};
+const fD=s=>{const d=pd(s);return DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
+const fL=s=>{const d=pd(s);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+const CATS=['Combustible','Mantenimiento','Reparación','Neumáticos','Peajes','Estacionamiento','Ayudante','Seguro','Patente e impuestos','VTV','Lavado','Multas','Otros'];
+const PAGOS=['Efectivo','Transferencia','Mercado Pago','Otro'];
+const TEL_EMPRESA='11 2561-6763';
+const DEF_SERV=[{id:'aceite',nombre:'Aceite y filtro de aceite',cada:10000,ultimo:null},{id:'aire',nombre:'Filtro de aire',cada:20000,ultimo:null},{id:'comb',nombre:'Filtro de combustible',cada:30000,ultimo:null},{id:'frenos',nombre:'Revisión de frenos',cada:20000,ultimo:null},{id:'alin',nombre:'Alineación y balanceo',cada:10000,ultimo:null},{id:'bujias',nombre:'Bujías',cada:30000,ultimo:null},{id:'liqfr',nombre:'Líquido de frenos',cada:40000,ultimo:null},{id:'correa',nombre:'Kit de distribución y bomba de agua',cada:60000,ultimo:null}];
+const DEF_VENC=[{id:'vtv',nombre:'VTV',fecha:''},{id:'seguro',nombre:'Seguro',fecha:''},{id:'mata',nombre:'Carga del matafuego',fecha:''},{id:'lic',nombre:'Licencia de conducir',fecha:''}];
+
+const S={viajes:[],gastos:[],clientes:[],arreglos:[],cfg:null,loaded:false};
+let dip=null,view='agenda',FS=null,fdb=null;
+const cfg=()=>{const c=S.cfg||{};return{telEmpresa:c.telEmpresa||TEL_EMPRESA,modelo:c.modelo||'Renault Kangoo 2014',patente:c.patente||'',km:c.km??null,kmFecha:c.kmFecha||'',servicios:Array.isArray(c.servicios)?c.servicios:DEF_SERV,vencimientos:Array.isArray(c.vencimientos)?c.vencimientos:DEF_VENC}};
+const kmAct=()=>{let k=+cfg().km||0;for(const v of S.viajes)k=Math.max(k,+v.kmFin||0,+v.kmIni||0);for(const g of S.gastos)k=Math.max(k,+g.km||0);for(const s of cfg().servicios)k=Math.max(k,+s.ultimo||0);return k};
+
+/* ---------- storage ---------- */
+const LS='minifletes-1702-v1';
+const lsLoad=()=>{try{const o=JSON.parse(localStorage.getItem(LS)||'{}');S.viajes=o.viajes||[];S.gastos=o.gastos||[];S.clientes=o.clientes||[];S.arreglos=o.arreglos||[];S.cfg=o.cfg||null}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({viajes:S.viajes,gastos:S.gastos,clientes:S.clientes,arreglos:S.arreglos,cfg:S.cfg}))}catch(e){}};
+const fbErr=e=>{console.error(e);toast(e?.code==='permission-denied'?'Tu usuario no tiene permiso para guardar (revisá firestore.rules).':'No se pudo guardar: '+(e?.code||e?.message||e))};
+async function put(col,o){o=JSON.parse(JSON.stringify(o));if(fdb){FS.setDoc(FS.doc(fdb,col,o.id),o).catch(fbErr)}else{const a=S[col],i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);lsSave();render()}}
+async function del(col,id){if(fdb){FS.deleteDoc(FS.doc(fdb,col,id)).catch(fbErr)}else{S[col]=S[col].filter(x=>x.id!==id);lsSave();render()}}
+async function putCfg(c){c=JSON.parse(JSON.stringify(c));if(fdb){FS.setDoc(FS.doc(fdb,'config','camioneta'),c).catch(fbErr)}else{S.cfg=c;lsSave();render()}}
+function putTrack(tok,d){if(fdb){FS.setDoc(FS.doc(fdb,'seguimiento',tok),d,{merge:true}).catch(fbErr)}else{try{const k='mf-seg-'+tok;localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),...d}))}catch(e){}}}
+const errTxt=e=>e?.code==='invalid_argument'?'No tenés permiso para guardar acá, o hay un dato inválido.':e?.code==='quota_exceeded'?'Se llenó el espacio de datos.':'No se pudo guardar. Revisá la conexión y probá de nuevo.';
+const setSt=t=>{$('#st').textContent=t};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)};
+
+/* ---------- calculations ---------- */
+function statsMes(m){const vs=S.viajes.filter(v=>mes(v.fecha)===m);const h=vs.filter(v=>v.estado==='hecho');const ing=h.reduce((a,v)=>a+(+v.precio||0),0);const gas=S.gastos.filter(g=>mes(g.fecha)===m).reduce((a,g)=>a+(+g.monto||0),0);const km=h.reduce((a,v)=>a+((+v.kmFin>+v.kmIni&&+v.kmIni>0)?v.kmFin-v.kmIni:0),0);return{n:h.length,pend:vs.filter(v=>v.estado==='pendiente'||v.estado==='encamino').length,ing,gas,gan:ing-gas,km}}
+function servSt(s,km){if(s.ultimo==null||s.ultimo==='')return{c:'none',t:'Sin dato del último cambio',p:0};const prox=+s.ultimo+(+s.cada||0),rest=prox-km,p=Math.min(100,Math.max(0,(km-s.ultimo)/(s.cada||1)*100));if(rest<=0)return{c:'bad',t:'Pasado por '+num(-rest)+' km',prox,p};if(rest<=Math.min(1500,s.cada*.15))return{c:'soon',t:'Faltan '+num(rest)+' km',prox,p};return{c:'ok',t:'Faltan '+num(rest)+' km',prox,p}}
+function vencSt(v){if(!v.fecha)return{c:'none',t:'Sin fecha cargada'};const d=Math.round((pd(v.fecha)-pd(hoy()))/864e5);const dd=x=>x+(x===1?' día':' días');if(d<0)return{c:'bad',t:'Vencido hace '+dd(-d)};if(d===0)return{c:'bad',t:'Vence hoy'};if(d<=30)return{c:'soon',t:'Vence en '+dd(d)};return{c:'ok',t:'Vence el '+fL(v.fecha)}}
+function alertas(){const km=kmAct(),c=cfg(),o=[];c.servicios.forEach(s=>{const x=servSt(s,km);if(x.c==='bad'||x.c==='soon')o.push({n:s.nombre,t:x.t,c:x.c})});c.vencimientos.forEach(v=>{const x=vencSt(v);if(x.c==='bad'||x.c==='soon')o.push({n:v.nombre,t:x.t,c:x.c})});return o}
+function consumo(){const f=S.gastos.filter(g=>g.cat==='Combustible'&&+g.km>0).sort((a,b)=>a.km-b.km);if(f.length<2)return null;const kmr=f[f.length-1].km-f[0].km;if(kmr<=0)return null;const rest=f.slice(1);const l=rest.reduce((a,g)=>a+(+g.litros||0),0),p=rest.reduce((a,g)=>a+(+g.monto||0),0);return{l100:l?l/kmr*100:null,pkm:p/kmr,kmr}}
+const waLink=t=>{let d=String(t||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('0'))d=d.slice(1);if(!d.startsWith('54'))d='549'+d;return'https://wa.me/'+d};
+const segOk=v=>!!v?.seg;
+const segMsg=v=>'Hola '+(v.cliente||'')+'! Te escribimos de Mini Fletes 1702. Tu flete ya salió'+(v.origen?' desde '+v.origen:'')+(v.destino?' rumbo a '+v.destino:'')+'. Podés seguir la camioneta en vivo acá: '+v.seg;
+const waMsg=v=>{const w=waLink(v.tel);return w&&segOk(v)?w+'?text='+encodeURIComponent(segMsg(v)):''};
+const mapLink=v=>(v.origen||v.destino)?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(v.origen||'')+'&destination='+encodeURIComponent(v.destino||''):'';
+
+/* ---------- header ---------- */
+function drawOdo(){const k=kmAct();const s=String(Math.round(k)).padStart(6,'0');$('#odo').innerHTML=[...s].map((c,i)=>`<span class="${i===s.length-1?'u':''}">${c}</span>`).join('');const c=cfg();$('#t-sub').textContent=c.modelo+(c.patente?' · '+c.patente:'')+(c.kmFecha?' · km al '+fL(c.kmFecha):'')}
+const roadEl=$('#roadsvg');
+function drawRoad(){const s=roadEl,W=s.clientWidth,H=s.clientHeight;if(!W)return;const km=kmAct(),sm=W<520,span=sm?15000:25000;const start=Math.max(0,Math.floor((km-(sm?3000:4000))/1000)*1000),end=start+span;const x=k=>20+(k-start)/(end-start)*(W-40);const ry=H-46;let o=`<rect x="0" y="${ry}" width="${W}" height="32" fill="#0a1729"/><line x1="0" x2="${W}" y1="${ry+16}" y2="${ry+16}" stroke="#ffffff" stroke-width="2" stroke-dasharray="16 12"/>`;for(let k=Math.ceil(start/5000)*5000;k<=end;k+=5000){o+=`<line x1="${x(k)}" x2="${x(k)}" y1="${ry+32}" y2="${ry+38}" stroke="#fff" opacity=".6"/><text x="${x(k)}" y="${H-1}" fill="#fff" opacity=".75" text-anchor="middle">${num(k)}</text>`}
+const pins=[];cfg().servicios.forEach(sv=>{const st=servSt(sv,km);if(st.prox&&st.prox>=start&&st.prox<=end)pins.push({k:st.prox,n:sv.nombre.split(' ').filter(w=>w.length>2).slice(0,sm?1:2).join(' '),c:st.c})});pins.sort((a,b)=>a.k-b.k);
+const col={bad:'#ff6b72',soon:'#ffc93c',ok:'#ffffff'};pins.slice(0,sm?4:7).forEach((p,i)=>{const px=x(p.k),y=ry-26-(i%3)*24,anc=px>W-120?'end':px<120?'start':'middle';o+=`<line x1="${px}" x2="${px}" y1="${y+4}" y2="${ry}" stroke="${col[p.c]}" stroke-width="1.5"/><circle cx="${px}" cy="${ry}" r="4" fill="${col[p.c]}"/><text x="${px}" y="${y}" fill="${col[p.c]}" text-anchor="${anc}">${esc(p.n)} · ${num(p.k/1000)} mil</text>`});
+const vx=x(km);o+=`<g transform="translate(${vx-60},${ry-14})"><ellipse cx="32" cy="38" rx="30" ry="3" fill="#000" opacity=".35"/><path d="M2 12Q2 5 9 5H40Q46 5 50 11L58 22Q60 25 60 29V34H2Z" fill="#f4f6ff"/><path d="M2 26H60V34H2Z" fill="#c9d2f2"/><path d="M6 22L30 22L26 26H2Z" fill="#e31b23"/><path d="M42 10H47L54 21H42Z" fill="#8fa6ff"/><path d="M8 10H38V21H8Z" fill="#dfe5fb"/><line x1="40" y1="8" x2="40" y2="32" stroke="#aab4d6"/><circle cx="15" cy="34" r="6" fill="#111"/><circle cx="15" cy="34" r="2.5" fill="#9aa"/><circle cx="48" cy="34" r="6" fill="#111"/><circle cx="48" cy="34" r="2.5" fill="#9aa"/><rect x="57" y="23" width="3" height="4" fill="#fff3b0"/></g>`;
+if(!pins.length&&S.loaded)o+=`<text x="${W-20}" y="${ry-12}" fill="#fff" opacity=".8" text-anchor="end">${sm?'Cargá los services':'Cargá el último km de cada service en Camioneta para verlos en la ruta'}</text>`;s.innerHTML=o}
+const roadObs=new ResizeObserver(drawRoad);roadObs.observe(roadEl);
+
+function drawFigs(){const m=hoy().slice(0,7),s=statsMes(m);const debe=S.viajes.filter(v=>v.estado==='hecho'&&!v.cobrado).reduce((a,v)=>a+(+v.precio||0),0);$('#mesT').textContent='Este mes: '+mesNom(m);$('#figs').innerHTML=`<div class="fg"><b>${money(s.ing)}</b><span>Ingresos (${s.n} viaje${s.n===1?'':'s'} hecho${s.n===1?'':'s'})</span></div><div class="fg"><b>${money(s.gas)}</b><span>Gastos</span></div><div class="fg gan ${s.gan<0?'neg':''}"><b>${money(s.gan)}</b><span>Ganancia</span></div><div class="fg ${debe?'deb':''}"><b>${money(debe)}</b><span>Por cobrar (total)</span></div><div class="fg"><b>${s.pend}</b><span>Viajes pendientes</span></div>`;const al=alertas();const n=$('#nAl');n.hidden=!al.length;n.textContent=al.length}
+
+/* ---------- views ---------- */
+function tkHTML(v,opt={}){const wa=waLink(v.tel),mp=mapLink(v);const go=v.estado==='encamino',wm=waMsg(v);const cob=go?'<span class="stamp go">En camino</span>':v.estado==='hecho'?(v.cobrado?'<span class="stamp ok">Cobrado</span>':'<span class="stamp">Por cobrar</span>'):'';return `<div class="tk ${go?'go':''}">${cob}<div class="hr">${esc(v.hora||'--:--')}<small>${opt.fecha?esc(fD(v.fecha)):''}</small></div><div><h3>${esc(v.cliente||'Sin nombre')}</h3><div class="rt">${esc(v.origen||'¿?')} → ${esc(v.destino||'¿?')}</div><div class="ln">${v.carga?`<span>${esc(v.carga)}</span>`:''}<span><b>${v.precio!=null&&v.precio!==''?money(v.precio):'Sin precio'}</b>${v.pago?' · '+esc(v.pago):''}</span>${v.tel?`<span>Tel. ${esc(v.tel)}</span>`:''}${v.notas?`<span>${esc(v.notas)}</span>`:''}</div>${go?trkHTML(v):''}</div><div class="ac">${v.estado==='pendiente'?`<button class="btn sm pri" data-a="sal" data-id="${esc(v.id)}">Salir y avisar al cliente</button><button class="btn sm" data-a="hv" data-id="${esc(v.id)}">Marcar hecho</button>`:''}${go?`${wm?`<a class="btn sm wa" href="${esc(wm)}" target="_blank" rel="noopener">Mandar seguimiento por WhatsApp</a>`:''}${segOk(v)?`<button class="btn sm" data-a="cpm" data-id="${esc(v.id)}">Copiar mensaje</button>`:''}<button class="btn sm pri" data-a="hv" data-id="${esc(v.id)}">Llegamos: marcar hecho</button>${v.tok?(trackTok===v.tok?`<button class="btn sm" data-a="trkoff" data-id="${esc(v.id)}">Pausar ubicación</button>`:`<button class="btn sm pri" data-a="trk" data-id="${esc(v.id)}">Compartir ubicación desde este celu</button>`):''}${v.seg&&/^https?:/.test(v.seg)?`<a class="btn sm" href="${esc(v.seg)}" target="_blank" rel="noopener">Ver mapa del cliente</a>`:''}`:''}${v.estado==='hecho'&&!v.cobrado?`<button class="btn sm pri" data-a="cv" data-id="${esc(v.id)}">Ya cobré</button>`:''}<button class="btn sm" data-a="ev" data-id="${esc(v.id)}">Editar</button>${wa&&!go?`<a class="btn sm" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${mp?`<a class="btn sm" href="${esc(mp)}" target="_blank" rel="noopener">Cómo llegar</a>`:''}</div></div>`}
+const byFH=(a,b)=>(a.fecha+(a.hora||'99')).localeCompare(b.fecha+(b.hora||'99'));
+function vAgenda(){const t=hoy(),man=(()=>{const d=pd(t);d.setDate(d.getDate()+1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())})();const pend=S.viajes.filter(v=>v.estado==='pendiente');const prox=pend.filter(v=>v.fecha>=t).sort(byFH),atr=pend.filter(v=>v.fecha<t).sort(byFH);const cob=S.viajes.filter(v=>v.estado==='hecho'&&!v.cobrado).sort(byFH);const al=alertas();const enc=S.viajes.filter(v=>v.estado==='encamino').sort(byFH);
+let h='';if(enc.length)h+=`<div class="sh"><h2>En camino ahora</h2></div>`+enc.map(v=>tkHTML(v,{fecha:1})).join('');if(al.length)h+=`<div class="sh"><h2>Atención con la camioneta</h2><button class="btn sm" data-go="camioneta">Ver todo</button></div><div class="al">${al.map(a=>`<span class="chip ${a.c==='bad'?'bad':''}"><b>${esc(a.n)}</b> ${esc(a.t)}</span>`).join('')}</div>`;
+h+=`<div class="cols"><div><div class="sh"><h2>Próximos viajes</h2><button class="btn sm pri" data-a="nv">+ Viaje</button></div>`;if(!prox.length)h+=`<div class="empty">No hay viajes agendados.<br><button class="btn pri" data-a="nv">Agendar un viaje</button></div>`;let last='';for(const v of prox){if(v.fecha!==last){last=v.fecha;h+=`<div class="day">${v.fecha===t?'Hoy · ':v.fecha===man?'Mañana · ':''}${esc(fD(v.fecha))}</div>`}h+=tkHTML(v)}h+='</div><div>';
+if(atr.length)h+=`<div class="sh"><h2>Quedaron pendientes</h2></div><p class="mut" style="margin:0 0 8px">Viajes con fecha pasada: marcalos como hechos o cancelados.</p>`+atr.map(v=>tkHTML(v,{fecha:1})).join('');
+h+=`<div class="sh"><h2>Por cobrar</h2></div>`+(cob.length?cob.map(v=>tkHTML(v,{fecha:1})).join(''):`<div class="empty">Nada pendiente de cobro.</div>`)+'</div></div>';return h}
+function mesesOpts(arr,sel){const ms=[...new Set(arr.map(x=>mes(x.fecha)).filter(Boolean).concat(hoy().slice(0,7)))].sort().reverse();return `<option value="">Todos los meses</option>`+ms.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${mesNom(m)}</option>`).join('')}
+const F={cq:'',vm:hoy().slice(0,7),ve:'',vq:'',gm:hoy().slice(0,7),gc:''};
+function vViajes(){let L=S.viajes.filter(v=>(!F.vm||mes(v.fecha)===F.vm)&&(!F.ve||v.estado===F.ve||(F.ve==='debe'&&v.estado==='hecho'&&!v.cobrado)));const q=F.vq.toLowerCase();if(q)L=L.filter(v=>[v.cliente,v.origen,v.destino,v.carga,v.notas,v.tel].join(' ').toLowerCase().includes(q));L.sort(byFH).reverse();const tot=L.filter(v=>v.estado==='hecho').reduce((a,v)=>a+(+v.precio||0),0);
+return `<div class="sh"><h2>Viajes</h2><button class="btn sm pri" data-a="nv">+ Viaje</button></div><div class="flt"><select id="fvm" aria-label="Mes">${mesesOpts(S.viajes,F.vm)}</select><select id="fve" aria-label="Estado"><option value="">Todos los estados</option>${[['pendiente','Pendientes'],['encamino','En camino'],['hecho','Hechos'],['debe','Por cobrar'],['cancelado','Cancelados']].map(([k,t])=>`<option value="${k}" ${F.ve===k?'selected':''}>${t}</option>`).join('')}</select><input id="fvq" type="search" placeholder="Buscar cliente, lugar…" value="${esc(F.vq)}"></div>`+(L.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Cliente</th><th>Recorrido</th><th class="n">Precio</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(v=>`<tr><td class="nw">${esc(fD(v.fecha))} ${esc(v.hora||'')}</td><td>${esc(v.cliente)}</td><td>${esc(v.origen||'')} → ${esc(v.destino||'')}</td><td class="n">${v.precio!=null&&v.precio!==''?money(v.precio):'–'}</td><td><span class="tag ${esc(v.estado)}">${v.estado==='encamino'?'en camino':esc(v.estado)}</span>${v.estado==='hecho'&&!v.cobrado?' <span class="tag debe">debe</span>':''}</td><td class="r"><button class="btn sm" data-a="ev" data-id="${esc(v.id)}">Abrir</button></td></tr>`).join('')}</tbody><tfoot><tr><td data-l="Total hechos">Total hechos</td><td></td><td></td><td class="n">${money(tot)}</td><td></td><td></td></tr></tfoot></table>`:`<div class="empty">No hay viajes con estos filtros.</div>`)}
+function vGastos(){const L=S.gastos.filter(g=>(!F.gm||mes(g.fecha)===F.gm)&&(!F.gc||g.cat===F.gc)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));const tot=L.reduce((a,g)=>a+(+g.monto||0),0);const bc={};L.forEach(g=>bc[g.cat]=(bc[g.cat]||0)+(+g.monto||0));const cs=Object.entries(bc).sort((a,b)=>b[1]-a[1]);const mx=cs.length?cs[0][1]:1;
+return `<div class="sh"><h2>Gastos</h2><button class="btn sm pri" data-a="ng">+ Gasto</button></div><div class="flt"><select id="fgm" aria-label="Mes">${mesesOpts(S.gastos,F.gm)}</select><select id="fgc" aria-label="Categoría"><option value="">Todas las categorías</option>${CATS.map(c=>`<option ${F.gc===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="cols"><div>`+(L.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Categoría</th><th>Detalle</th><th class="n">Km</th><th class="n">Monto</th><th></th></tr></thead><tbody>${L.map(g=>`<tr><td class="nw">${esc(fD(g.fecha))}</td><td>${esc(g.cat)}</td><td>${esc(g.detalle||'')}${g.litros?' · '+esc(g.litros)+' L':''}</td><td class="n">${g.km?num(g.km):''}</td><td class="n">${money(g.monto)}</td><td class="r"><button class="btn sm" data-a="eg" data-id="${esc(g.id)}">Abrir</button></td></tr>`).join('')}</tbody><tfoot><tr><td data-l="Total">Total</td><td></td><td></td><td></td><td class="n">${money(tot)}</td><td></td></tr></tfoot></table>`:`<div class="empty">No hay gastos con estos filtros.<br><button class="btn pri" data-a="ng">Cargar un gasto</button></div>`)+`</div><div><h3 style="font-size:22px;margin-bottom:8px">En qué se va la plata</h3>${cs.length?`<div class="bars">${cs.map(([c,v])=>`<div class="row"><span>${esc(c)}</span><div class="tr"><div class="rd" style="width:${(v/mx*100).toFixed(1)}%"></div></div><span class="v">${money(v)}</span></div>`).join('')}</div>`:'<p class="mut">Sin datos todavía.</p>'}</div></div>`}
+function vCamioneta(){const c=cfg(),km=kmAct(),co=consumo();const gV=S.gastos.filter(g=>['Mantenimiento','Reparación','Neumáticos'].includes(g.cat)).reduce((a,g)=>a+(+g.monto||0),0);
+let h=`<div class="sh"><h2>${esc(c.modelo)}</h2><div class="qa"><button class="btn sm" data-a="na">+ Arreglo</button><button class="btn sm" data-a="dat">Editar datos</button><button class="btn sm pri" data-a="km">Actualizar km</button></div></div><div class="kv"><div><b>${num(km)} km</b><span>Kilometraje actual</span></div><div><b>${esc(c.patente||'—')}</b><span>Patente</span></div><div><b>${co&&co.l100?co.l100.toFixed(1).replace('.',',')+' L':'—'}</b><span>Consumo cada 100 km</span></div><div><b>${co?money(co.pkm):'—'}</b><span>Combustible por km</span></div><div><b>${money(gV)}</b><span>Gastado en arreglos y service</span></div></div>${co?'':'<p class="note">El consumo se calcula solo cuando cargás al menos dos cargas de combustible con el km del tablero y los litros.</p>'}`;
+h+=`<div class="cols"><div><div class="sh"><h2>Services por kilómetro</h2><button class="btn sm" data-a="sa">+ Agregar</button></div>${c.servicios.map((s,i)=>{const st=servSt(s,km);return `<div class="sv ${st.c}"><div><h3>${esc(s.nombre)}</h3><div class="mut">Cada ${num(s.cada)} km · ${s.ultimo!=null&&s.ultimo!==''?'último a los '+num(s.ultimo)+' km'+(st.prox?' · próximo a los '+num(st.prox):''):'¿cuándo se hizo por última vez?'}</div><div class="s">${esc(st.t)}</div></div><div class="bt"><button class="btn sm pri" data-a="sh" data-i="${i}">Hecho hoy</button><button class="btn sm" data-a="se" data-i="${i}">Editar</button></div><div class="meter"><div style="width:${st.p.toFixed(1)}%"></div></div></div>`}).join('')}<p class="note">Intervalos típicos para una Kangoo naftera; ajustalos con el manual o tu mecánico (en la diésel cambian). Si no sabés cuándo se hizo algo, poné el km aproximado.</p></div>`;
+h+=`<div><div class="sh"><h2>Vencimientos</h2><button class="btn sm" data-a="va">+ Agregar</button></div>${c.vencimientos.map((v,i)=>{const st=vencSt(v);return `<div class="sv ${st.c}"><div><h3>${esc(v.nombre)}</h3><div class="s">${esc(st.t)}</div></div><div class="bt"><button class="btn sm" data-a="ve" data-i="${i}">Editar</button></div></div>`}).join('')}</div></div>`;
+const A=S.arreglos.slice().sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(+b.km||0)-(+a.km||0));const tA=A.reduce((a,x)=>a+(+x.costo||0),0);const t=hoy();
+h+=`<div class="sh"><h2>Arreglos</h2><button class="btn sm pri" data-a="na">+ Arreglo</button></div>`+(A.length?`<table class="stack"><thead><tr><th>Fecha</th><th class="n">Km</th><th>Qué se hizo</th><th>Taller</th><th class="n">Costo</th><th></th></tr></thead><tbody>${A.map(x=>`<tr><td class="nw">${esc(fL(x.fecha))}</td><td class="n">${x.km?num(x.km):''}</td><td><b>${esc(x.titulo)}</b> <span class="tag">${esc(x.tipo||'Arreglo')}</span>${x.detalle?`<div class="mut">${esc(x.detalle)}</div>`:''}${x.garantia&&x.garantia>=t?`<div class="mut">Garantía hasta ${esc(fL(x.garantia))}</div>`:''}</td><td>${esc(x.taller||'')}</td><td class="n">${x.costo?money(x.costo):'–'}</td><td class="r"><button class="btn sm" data-a="ea" data-id="${esc(x.id)}">Abrir</button></td></tr>`).join('')}</tbody><tfoot><tr><td data-l="Total">Total</td><td></td><td></td><td></td><td class="n">${money(tA)}</td><td></td></tr></tfoot></table>`:`<div class="empty">Todavía no hay arreglos cargados. Acá queda la historia de la camioneta: qué se hizo, cuándo, dónde y cuánto costó.<br><button class="btn pri" data-a="na">Cargar un arreglo</button></div>`);return h}
+function vResumen(){const ms=[];const d=pd(hoy());for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);ms.push(x.getFullYear()+'-'+pad(x.getMonth()+1))}const st=ms.map(m=>({m,...statsMes(m)}));const mx=Math.max(1,...st.map(s=>Math.max(s.ing,s.gas)));const T=st.reduce((a,s)=>({ing:a.ing+s.ing,gas:a.gas+s.gas,n:a.n+s.n,km:a.km+s.km}),{ing:0,gas:0,n:0,km:0});
+return `<div class="sh"><h2>Últimos 6 meses</h2><div class="qa"><button class="btn sm" data-a="csvv">Exportar viajes</button><button class="btn sm" data-a="csvg">Exportar gastos</button><button class="btn sm" data-a="json">Copia de seguridad</button><label class="btn sm">Importar copia<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div><div class="cols"><div><div class="bars mb2">${st.map(s=>`<div class="row"><span>${MESES[+s.m.slice(5)-1].slice(0,3)} ${s.m.slice(2,4)}</span><div><div class="tr"><div style="width:${(s.ing/mx*100).toFixed(1)}%"></div></div><div class="tr"><div class="rd" style="width:${(s.gas/mx*100).toFixed(1)}%"></div></div></div><span class="v" style="color:${s.gan<0?'var(--red)':'var(--grn)'}">${money(s.gan)}</span></div>`).join('')}</div><p class="note">Azul: ingresos de viajes hechos. Rojo: gastos. A la derecha, la ganancia del mes.</p></div><div><div class="kv"><div><b>${money(T.ing-T.gas)}</b><span>Ganancia en 6 meses</span></div><div><b>${T.n}</b><span>Viajes hechos</span></div><div><b>${T.n?money(T.ing/T.n):'—'}</b><span>Promedio por viaje</span></div><div><b>${T.km?money((T.ing-T.gas)/T.km):'—'}</b><span>Ganancia por km de viaje</span></div></div></div></div><div class="scroll" style="margin-top:16px"><table><thead><tr><th>Mes</th><th class="n">Viajes</th><th class="n">Ingresos</th><th class="n">Gastos</th><th class="n">Ganancia</th><th class="n">Km en viajes</th></tr></thead><tbody>${st.slice().reverse().map(s=>`<tr><td>${mesNom(s.m)}</td><td class="n">${s.n}</td><td class="n">${money(s.ing)}</td><td class="n">${money(s.gas)}</td><td class="n">${money(s.gan)}</td><td class="n">${s.km?num(s.km):'–'}</td></tr>`).join('')}</tbody></table></div><p class="note">Los km por viaje salen de "km al salir" y "km al volver"; si no los cargás, esa columna queda vacía.</p>`}
+const low=t=>String(t||'').trim().toLowerCase();
+const cliDe=v=>S.clientes.find(c=>c.id===v.clienteId)||S.clientes.find(c=>low(c.nombre)===low(v.cliente));
+const viajesDe=c=>S.viajes.filter(v=>v.clienteId?v.clienteId===c.id:low(v.cliente)===low(c.nombre));
+function vClientes(){const q=low(F.cq);let L=S.clientes.slice();if(q)L=L.filter(c=>low([c.nombre,c.tel,c.direccion,c.notas].join(' ')).includes(q));const info=c=>{const vs=viajesDe(c),h=vs.filter(v=>v.estado==='hecho');const ult=vs.map(v=>v.fecha).sort().pop();return{n:h.length,tot:h.reduce((a,v)=>a+(+v.precio||0),0),debe:h.filter(v=>!v.cobrado).reduce((a,v)=>a+(+v.precio||0),0),ult}};const I=new Map(L.map(c=>[c.id,info(c)]));L.sort((a,b)=>(I.get(b.id).ult||'').localeCompare(I.get(a.id).ult||'')||String(a.nombre).localeCompare(String(b.nombre)));
+return `<div class="sh"><h2>Clientes</h2><button class="btn sm pri" data-a="nc">+ Cliente</button></div><div class="flt"><input id="fcq" type="search" placeholder="Buscar por nombre, teléfono, dirección…" value="${esc(F.cq)}"></div>`+(L.length?`<div class="cl">${L.map(c=>{const x=I.get(c.id),wa=waLink(c.tel);return `<div class="cc"><h3>${esc(c.nombre)}</h3><div class="mut">${esc(c.tipo||'Particular')}${c.tel?' · Tel. '+esc(c.tel):''}</div>${c.direccion?`<div>${esc(c.direccion)}</div>`:''}${c.notas?`<div class="mut">${esc(c.notas)}</div>`:''}<div class="nums"><span><b>${x.n}</b> viaje${x.n===1?'':'s'}</span><span><b>${money(x.tot)}</b> facturado</span>${x.debe?`<span class="dbt">Debe <b>${money(x.debe)}</b></span>`:''}${x.ult?`<span class="mut">Último: ${esc(fL(x.ult))}</span>`:''}</div><div class="ac"><button class="btn sm pri" data-a="nvc" data-id="${esc(c.id)}">Nuevo viaje</button><button class="btn sm" data-a="ec" data-id="${esc(c.id)}">Editar</button>${x.n||x.ult?`<button class="btn sm" data-a="vvc" data-id="${esc(c.id)}">Ver viajes</button>`:''}${wa?`<a class="btn sm" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></div>`}).join('')}</div>`:`<div class="empty">${q?'Ningún cliente coincide con la búsqueda.':'Todavía no hay clientes cargados. También se agregan solos cuando cargás un viaje con un nombre nuevo.'}<br><button class="btn pri" data-a="nc">Cargar un cliente</button></div>`)}
+const VIEWS={agenda:vAgenda,viajes:vViajes,clientes:vClientes,gastos:vGastos,camioneta:vCamioneta,resumen:vResumen};
+function render(){drawOdo();drawFigs();drawRoad();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));const ae=document.activeElement,aid=ae?.id,pos=ae?.selectionStart;$('#view').innerHTML=S.loaded?VIEWS[view]():'<div class="empty">Cargando datos…</div>';if(aid&&aid.startsWith('f')&&$('#'+aid)){const e=$('#'+aid);e.focus();try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(x){}}}
+function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:'agenda';render()}
+window.addEventListener('hashchange',route);
+
+/* ---------- modal & forms ---------- */
+let MS=null;
+const inp=(id,l,t,v,w,a={})=>`<label class="fl ${w?'w':''}"><span>${l}</span><input id="m_${id}" type="${t}" value="${esc(v??'')}" ${Object.entries(a).map(([k,x])=>`${k}="${esc(x)}"`).join(' ')}></label>`;
+const sel=(id,l,ops,v,w)=>`<label class="fl ${w?'w':''}"><span>${l}</span><select id="m_${id}">${ops.map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const area=(id,l,v)=>`<label class="fl w"><span>${l}</span><textarea id="m_${id}">${esc(v??'')}</textarea></label>`;
+const g=id=>($('#m_'+id)?.value??'').trim();
+function openM(o){MS=o;$('#mt').textContent=o.title;$('#mb').innerHTML=`<div class="fgrid">${o.body}</div>`;$('#merr').textContent='';$('#mok').textContent=o.ok||'Guardar';$('#mok').className='btn '+(o.danger?'danger':'pri');$('#mdel').hidden=!o.onDel;$('#ov').hidden=false;setTimeout(()=>($('#mb input:not([type=date]),#mb select')||$('#mok')).focus(),30)}
+const closeM=()=>{$('#ov').hidden=true;MS=null};
+$('#mcan').addEventListener('click',closeM);
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MS)closeM()});
+$('#mdel').addEventListener('click',()=>MS?.onDel?.());
+$('#mf').addEventListener('submit',async e=>{e.preventDefault();if(!MS)return;const b=$('#mok');b.disabled=true;try{const r=await MS.onSave();if(r===false){b.disabled=false;return}closeM()}catch(x){$('#merr').textContent=errTxt(x)}b.disabled=false});
+const bad=t=>{$('#merr').textContent=t;return false};
+const confirmDel=(what,fn)=>openM({title:'¿Borrar '+what+'?',body:'<p class="fl w" style="color:var(--ink)">Se borra para todos y no se puede deshacer.</p>',ok:'Borrar',danger:true,onSave:fn});
+
+function fViaje(v,pre){const nuevo=!v,est0=v?.estado;v=v?{...v}:{id:uid(),fecha:hoy(),hora:'',cliente:'',tel:'',origen:'',destino:'',carga:'',precio:null,estado:'pendiente',cobrado:false,pago:'Efectivo',kmIni:null,kmFin:null,notas:''};Object.assign(v,pre||{});const k=kmAct();
+openM({title:nuevo?'Nuevo viaje':(pre?'Viaje hecho: ':'Viaje: ')+(v.cliente||''),body:[inp('fecha','Fecha','date',v.fecha),inp('hora','Hora','time',v.hora),inp('cliente','Cliente','text',v.cliente,1,{placeholder:'Elegí uno guardado o escribí uno nuevo',autocomplete:'off',list:'clist'})+`<datalist id="clist">${S.clientes.map(c=>`<option value="${esc(c.nombre)}">`).join('')}</datalist>`,inp('tel','Teléfono','tel',v.tel,0,{placeholder:'11 5555-5555'}),inp('precio','Precio ($)','text',v.precio??'',0,{inputmode:'decimal',placeholder:'45000'}),inp('origen','Desde','text',v.origen,1),inp('destino','Hasta','text',v.destino,1),inp('carga','Qué se lleva','text',v.carga,1,{placeholder:'Ej: heladera y 10 cajas'}),sel('estado','Estado',[['pendiente','Pendiente'],['encamino','En camino'],['hecho','Hecho'],['cancelado','Cancelado']],v.estado),sel('cobrado','¿Cobrado?',[['no','No'],['si','Sí']],v.cobrado?'si':'no'),sel('pago','Forma de pago',PAGOS.map(p=>[p,p]),v.pago),inp('kmIni','Km al salir','text',v.kmIni??'',0,{inputmode:'numeric',placeholder:k?num(k):''}),inp('kmFin','Km al volver','text',v.kmFin??'',0,{inputmode:'numeric'}),area('notas','Notas',v.notas)].join(''),
+onSave:async()=>{const o={...v,fecha:g('fecha')||hoy(),hora:g('hora'),cliente:g('cliente'),tel:g('tel'),precio:N(g('precio')),origen:g('origen'),destino:g('destino'),carga:g('carga'),estado:g('estado'),cobrado:g('cobrado')==='si',pago:g('pago'),kmIni:N(g('kmIni')),kmFin:N(g('kmFin')),notas:g('notas'),editado:Date.now()};if(!o.cliente)return bad('Poné el nombre del cliente.');if(o.kmIni&&o.kmFin&&o.kmFin<o.kmIni)return bad('El km al volver no puede ser menor que el de salida.');let cl=S.clientes.find(c=>low(c.nombre)===low(o.cliente));let nuevoCl=false;if(!cl){cl={id:uid(),nombre:o.cliente,tel:o.tel,direccion:'',tipo:'Particular',notas:'',creado:Date.now()};await put('clientes',cl);nuevoCl=true}else if(!cl.tel&&o.tel){await put('clientes',{...cl,tel:o.tel})}o.clienteId=cl.id;await put('viajes',o);if(v.tok&&est0==='encamino'&&o.estado!=='encamino')endTrack(v.tok);toast(nuevoCl?'Viaje guardado y cliente agregado':'Viaje guardado')},
+onDel:nuevo?null:()=>confirmDel('este viaje',async()=>{if(v.tok)endTrack(v.tok);await del('viajes',v.id);toast('Viaje borrado')})})}
+const TIPOS=['Arreglo','Service','Neumáticos','Frenos','Electricidad','Chapa y pintura','Otro'];
+const catDe=t=>t==='Service'?'Mantenimiento':t==='Neumáticos'?'Neumáticos':'Reparación';
+async function saveArreglo(o){if(+o.costo>0){o.gastoId=o.gastoId||uid();await put('gastos',{id:o.gastoId,fecha:o.fecha,cat:catDe(o.tipo),monto:+o.costo,detalle:o.titulo+(o.taller?' · '+o.taller:''),km:o.km,litros:null,pago:o.pago||'Efectivo',arregloId:o.id,editado:Date.now()})}else if(o.gastoId){await del('gastos',o.gastoId);o.gastoId=null}await put('arreglos',o)}
+function fArreglo(x){const nuevo=!x;x=x?{...x}:{id:uid(),fecha:hoy(),km:null,titulo:'',tipo:'Arreglo',taller:'',costo:null,pago:'Efectivo',garantia:'',detalle:''};const k=kmAct();
+openM({title:nuevo?'Nuevo arreglo':x.titulo,body:inp('titulo','Qué se hizo','text',x.titulo,1,{placeholder:'Ej: Cambio de embrague',autocomplete:'off'})+inp('fecha','Fecha','date',x.fecha)+sel('tipo','Tipo',TIPOS.map(t=>[t,t]),x.tipo)+inp('km','Km del tablero','text',x.km??'',0,{inputmode:'numeric',placeholder:k?num(k):''})+inp('taller','Taller o mecánico','text',x.taller,0)+inp('costo','Costo total ($)','text',x.costo??'',0,{inputmode:'decimal'})+sel('pago','Forma de pago',PAGOS.map(p=>[p,p]),x.pago||'Efectivo')+inp('garantia','Garantía hasta (opcional)','date',x.garantia||'',1)+area('detalle','Detalle: repuestos, qué tenía, recomendaciones',x.detalle)+'<p class="note fl w">El costo se suma solo a Gastos.</p>',
+onSave:async()=>{const o={...x,titulo:g('titulo'),fecha:g('fecha')||hoy(),tipo:g('tipo'),km:N(g('km')),taller:g('taller'),costo:N(g('costo')),pago:g('pago'),garantia:g('garantia'),detalle:g('detalle'),editado:Date.now()};if(!o.titulo)return bad('Poné qué se hizo.');await saveArreglo(o);toast('Arreglo guardado')},
+onDel:nuevo?null:()=>confirmDel('este arreglo (y su gasto)',async()=>{if(x.gastoId)await del('gastos',x.gastoId);await del('arreglos',x.id);toast('Arreglo borrado')})})}
+function fCliente(c){const nuevo=!c;c=c?{...c}:{id:uid(),nombre:'',tel:'',direccion:'',tipo:'Particular',notas:''};openM({title:nuevo?'Nuevo cliente':c.nombre,body:inp('nombre','Nombre o empresa','text',c.nombre,1,{autocomplete:'off'})+inp('tel','Teléfono','tel',c.tel,0,{placeholder:'11 5555-5555'})+sel('tipo','Tipo',[['Particular','Particular'],['Empresa','Empresa'],['Comercio','Comercio']],c.tipo||'Particular')+inp('direccion','Dirección habitual','text',c.direccion,1,{placeholder:'Se usa como "Desde" en los viajes nuevos'})+area('notas','Notas',c.notas),
+onSave:async()=>{const o={...c,nombre:g('nombre'),tel:g('tel'),tipo:g('tipo'),direccion:g('direccion'),notas:g('notas'),editado:Date.now()};if(!o.nombre)return bad('Poné el nombre.');if(S.clientes.some(x=>x.id!==o.id&&low(x.nombre)===low(o.nombre)))return bad('Ya hay un cliente con ese nombre.');await put('clientes',o);if(!nuevo&&low(o.nombre)!==low(c.nombre)){for(const v of viajesDe(c))await put('viajes',{...v,cliente:o.nombre,clienteId:o.id})}toast('Cliente guardado')},
+onDel:nuevo?null:()=>confirmDel(c.nombre,async()=>{await del('clientes',c.id);toast('Cliente borrado (sus viajes quedan)')})})}
+function fSalir(v){const c=cfg(),k=kmAct();openM({title:'Salir: '+(v.cliente||''),ok:'Salir y compartir ubicación',body:`<div class="fl w"><div class="howto"><b>Seguimiento en vivo</b><ol><li>Al tocar el botón, este celu empieza a mandar tu ubicación (la primera vez te pide permiso).</li><li>Dejá la app abierta en el soporte: la pantalla queda prendida mientras dura el viaje.</li><li>Después tocá Mandar seguimiento por WhatsApp y el cliente ve la camioneta en el mapa.</li></ol></div></div>`+inp('kmIni','Km al salir','text',v.kmIni??(k||''),0,{inputmode:'numeric'})+inp('tel','Teléfono del cliente','tel',v.tel||'',0,{placeholder:'Para mandarle el WhatsApp'}),
+onSave:async()=>{const tok=v.tok||newTok();const seg=new URL('seguir.html#'+tok,location.href).href;put('viajes',{...v,estado:'encamino',tok,seg,tel:g('tel'),kmIni:N(g('kmIni')),salida:Date.now(),editado:Date.now()});putTrack(tok,{activo:true,empresa:'Mini Fletes 1702',tel:c.telEmpresa,nombre:String(v.cliente||'').trim().split(/\s+/)[0],origen:v.origen||'',destino:v.destino||'',inicio:Date.now(),fin:null});startTrack(tok);toast('En camino. Ahora mandale el seguimiento por WhatsApp')}})}
+function fGasto(x,pre){const nuevo=!x;x=x?{...x}:{id:uid(),fecha:hoy(),cat:'Combustible',monto:null,detalle:'',km:null,litros:null,pago:'Efectivo'};Object.assign(x,pre||{});const k=kmAct();
+openM({title:nuevo?'Nuevo gasto':'Gasto: '+x.cat,body:[inp('fecha','Fecha','date',x.fecha),sel('cat','Categoría',CATS.map(c=>[c,c]),x.cat),inp('monto','Monto ($)','text',x.monto??'',0,{inputmode:'decimal',placeholder:'30000'}),sel('pago','Forma de pago',PAGOS.map(p=>[p,p]),x.pago||'Efectivo'),inp('detalle','Detalle','text',x.detalle,1,{placeholder:'Ej: YPF Ruta 8, cambio de pastillas…'}),inp('km','Km del tablero','text',x.km??'',0,{inputmode:'numeric',placeholder:k?num(k):''}),inp('litros','Litros (si es combustible)','text',x.litros??'',0,{inputmode:'decimal'})].join(''),
+onSave:async()=>{const o={...x,fecha:g('fecha')||hoy(),cat:g('cat'),monto:N(g('monto')),pago:g('pago'),detalle:g('detalle'),km:N(g('km')),litros:g('litros')===''?null:Number(g('litros').replace(',','.'))||null,editado:Date.now()};if(!o.monto||o.monto<=0)return bad('Poné el monto.');await put('gastos',o);toast('Gasto guardado')},
+onDel:nuevo?null:()=>confirmDel('este gasto',async()=>{await del('gastos',x.id);toast('Gasto borrado')})})}
+function fKm(){const c=cfg(),k=kmAct();openM({title:'Actualizar kilometraje',body:inp('km','Km que marca el tablero','text',k||'',1,{inputmode:'numeric'})+inp('fecha','Fecha','date',hoy()),onSave:async()=>{const v=N(g('km'));if(v==null||v<0)return bad('Poné un número válido.');await putCfg({...c,km:v,kmFecha:g('fecha')||hoy()});toast('Kilometraje actualizado')}})}
+function fDatos(){const c=cfg();openM({title:'Datos de la camioneta',body:inp('modelo','Modelo','text',c.modelo,1)+inp('patente','Patente','text',c.patente,1,{placeholder:'ABC123'})+inp('telEmpresa','WhatsApp de la empresa (lo ve el cliente en el mapa)','tel',c.telEmpresa,1),onSave:async()=>{await putCfg({...c,modelo:g('modelo')||'Renault Kangoo 2014',patente:g('patente').toUpperCase(),telEmpresa:g('telEmpresa')})}})}
+function fServ(i){const c=cfg(),nuevo=i==null,s=nuevo?{id:uid(),nombre:'',cada:10000,ultimo:null}:c.servicios[i];openM({title:nuevo?'Nuevo service':s.nombre,body:inp('nombre','Qué es','text',s.nombre,1,{placeholder:'Ej: Embrague'})+inp('cada','Cada cuántos km','text',s.cada,0,{inputmode:'numeric'})+inp('ultimo','Último hecho a los km','text',s.ultimo??'',0,{inputmode:'numeric',placeholder:'Si no sabés, dejalo vacío'}),
+onSave:async()=>{const o={...s,nombre:g('nombre'),cada:N(g('cada')),ultimo:N(g('ultimo'))};if(!o.nombre)return bad('Poné un nombre.');if(!o.cada||o.cada<=0)return bad('Poné cada cuántos km.');const l=c.servicios.slice();if(nuevo)l.push(o);else l[i]=o;await putCfg({...c,servicios:l})},
+onDel:nuevo?null:()=>confirmDel(s.nombre,async()=>{await putCfg({...c,servicios:c.servicios.filter((_,j)=>j!==i)})})})}
+function fServHecho(i){const c=cfg(),s=c.servicios[i],k=kmAct();openM({title:s.nombre+': hecho',body:inp('km','Km del tablero','text',k||'',0,{inputmode:'numeric'})+inp('fecha','Fecha','date',hoy())+inp('monto','Costo ($), opcional','text','',0,{inputmode:'decimal'})+inp('detalle','Taller o detalle','text','',1),
+onSave:async()=>{const km=N(g('km'));if(km==null)return bad('Poné el km.');const l=c.servicios.slice();l[i]={...s,ultimo:km,ultimoFecha:g('fecha')||hoy()};await putCfg({...c,servicios:l});await saveArreglo({id:uid(),fecha:g('fecha')||hoy(),km,titulo:s.nombre,tipo:'Service',taller:g('detalle'),costo:N(g('monto')),pago:'Efectivo',garantia:'',detalle:'',editado:Date.now()});toast('Service registrado en Arreglos')}})}
+function fVenc(i){const c=cfg(),nuevo=i==null,v=nuevo?{id:uid(),nombre:'',fecha:''}:c.vencimientos[i];openM({title:nuevo?'Nuevo vencimiento':v.nombre,body:inp('nombre','Qué vence','text',v.nombre,1,{placeholder:'Ej: Cuota de patente'})+inp('fecha','Fecha de vencimiento','date',v.fecha,1),
+onSave:async()=>{const o={...v,nombre:g('nombre'),fecha:g('fecha')};if(!o.nombre)return bad('Poné un nombre.');const l=c.vencimientos.slice();if(nuevo)l.push(o);else l[i]=o;await putCfg({...c,vencimientos:l})},
+onDel:nuevo?null:()=>confirmDel(v.nombre,async()=>{await putCfg({...c,vencimientos:c.vencimientos.filter((_,j)=>j!==i)})})})}
+
+
+/* ---------- seguimiento en vivo ---------- */
+let trackTok=null,watchId=null,wake=null;const T={ts:0,err:'',last:null};
+const newTok=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const ago=ts=>{const x=Math.max(0,Math.round((Date.now()-ts)/1000));return x<60?'hace '+x+' s':'hace '+Math.round(x/60)+' min'};
+const distM=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+async function keepOn(){try{if(trackTok&&'wakeLock' in navigator&&document.visibilityState==='visible'&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+document.addEventListener('visibilitychange',keepOn);
+function startTrack(tok){if(!('geolocation' in navigator)){T.err='Este dispositivo no da ubicación.';render();return}stopTrack();trackTok=tok;T.ts=0;T.err='';T.last=null;try{localStorage.setItem('mf-track',tok)}catch(e){}
+watchId=navigator.geolocation.watchPosition(p=>{const q={lat:p.coords.latitude,lng:p.coords.longitude};const now=Date.now();T.err='';if(T.last&&now-T.ts<12000&&distM(T.last,q)<40)return;T.last=q;T.ts=now;putTrack(tok,{lat:q.lat,lng:q.lng,acc:Math.round(p.coords.accuracy||0),vel:p.coords.speed??null,ts:now});render()},e=>{T.err=e.code===1?'Sin permiso de ubicación: habilitalo para esta app en los ajustes del navegador.':'No se pudo obtener la ubicación ('+e.message+').';render()},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});keepOn();render()}
+function stopTrack(){if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;trackTok=null;try{localStorage.removeItem('mf-track')}catch(e){}if(wake){wake.release().catch(()=>{});wake=null}}
+function endTrack(tok){putTrack(tok,{activo:false,fin:Date.now(),lat:null,lng:null});if(trackTok===tok)stopTrack()}
+let resumed=false;function resumeTrack(){if(resumed)return;resumed=true;let t=null;try{t=localStorage.getItem('mf-track')}catch(e){}if(t&&S.viajes.some(v=>v.tok===t&&v.estado==='encamino'))startTrack(t)}
+setInterval(()=>document.querySelectorAll('[data-ago]').forEach(e=>e.textContent=ago(+e.dataset.ago)),5000);
+function trkHTML(v){if(!v.tok)return '<span class="mut">Sin seguimiento activo</span>';if(trackTok===v.tok)return `<span class="live">Compartiendo tu ubicación · ${T.ts?`enviada <span data-ago="${T.ts}">${ago(T.ts)}</span>`:'buscando GPS…'}</span>${T.err?`<div class="err">${esc(T.err)}</div>`:''}`;return '<span class="mut">Este celu no está compartiendo la ubicación de este viaje.</span>'}
+async function importar(file){let d;try{d=JSON.parse(await file.text())}catch(e){toast('El archivo no es una copia válida');return}const cols=['viajes','gastos','clientes','arreglos'];const arr=c=>(Array.isArray(d?.[c])?d[c]:[]).filter(x=>x&&typeof x.id==='string'&&x.id&&!x.id.includes('/'));const n=cols.map(c=>arr(c).length);
+openM({title:'Importar copia de seguridad',ok:'Importar',body:`<p class="fl w" style="color:var(--ink)">Se van a cargar ${n[0]} viajes, ${n[1]} gastos, ${n[2]} clientes y ${n[3]} arreglos${d.camioneta?', más los datos de la camioneta':''}. Lo que ya exista con el mismo código se reemplaza.</p>`,onSave:async()=>{for(const c of cols)for(const x of arr(c))put(c,x);if(d.camioneta&&typeof d.camioneta==='object')putCfg(d.camioneta);toast('Copia importada')}})}
+
+/* ---------- export ---------- */
+const cell=c=>{c=String(c??'');if(/^[=+@]/.test(c))c="'"+c;return /[;"\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
+const csv=rows=>'﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
+function bajar(name,data,type){const b=new Blob([data],{type:type||'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Descargado: '+name)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],#tabs button');if(!t)return;if(t.dataset.v){location.hash=t.dataset.v;return}if(t.dataset.go){location.hash=t.dataset.go;return}const a=t.dataset.a,id=t.dataset.id,i=t.dataset.i!=null?+t.dataset.i:null;const V=()=>S.viajes.find(v=>v.id===id);
+const C=()=>S.clientes.find(c=>c.id===id);
+if(a==='nc')fCliente();else if(a==='ec'&&C())fCliente(C());else if(a==='nvc'&&C()){const c=C();fViaje(null,{cliente:c.nombre,tel:c.tel||'',origen:c.direccion||'',clienteId:c.id})}else if(a==='vvc'&&C()){F.vq=C().nombre;F.vm='';F.ve='';location.hash='viajes'}
+else if(a==='nv')fViaje();else if(a==='ng')fGasto();else if(a==='ev'&&V())fViaje(V());else if(a==='hv'&&V())fViaje(V(),{estado:'hecho'});
+else if(a==='sal'&&V())fSalir(V());else if(a==='cpm'&&V()){navigator.clipboard.writeText(segMsg(V())).then(()=>toast('Mensaje copiado'),()=>toast('No se pudo copiar'))}
+else if(a==='cv'&&V()){put('viajes',{...V(),cobrado:true,editado:Date.now()}).then(()=>toast('Marcado como cobrado'),x=>toast(errTxt(x)))}
+else if(a==='eg'){const x=S.gastos.find(g=>g.id===id);const ar=x?.arregloId&&S.arreglos.find(r=>r.id===x.arregloId);if(ar)fArreglo(ar);else if(x)fGasto(x)}else if(a==='na')fArreglo();else if(a==='ea'){const ar=S.arreglos.find(r=>r.id===id);if(ar)fArreglo(ar)}else if(a==='km')fKm();else if(a==='dat')fDatos();else if(a==='sa')fServ(null);else if(a==='se')fServ(i);else if(a==='sh')fServHecho(i);else if(a==='va')fVenc(null);else if(a==='ve')fVenc(i);
+else if(a==='csvv')bajar('viajes-'+hoy()+'.csv',csv([['Fecha','Hora','Cliente','Teléfono','Desde','Hasta','Carga','Precio','Estado','Cobrado','Pago','Km salida','Km llegada','Notas'],...S.viajes.slice().sort(byFH).map(v=>[v.fecha,v.hora,v.cliente,v.tel,v.origen,v.destino,v.carga,v.precio,v.estado,v.cobrado?'Sí':'No',v.pago,v.kmIni,v.kmFin,v.notas])]));
+else if(a==='csvg')bajar('gastos-'+hoy()+'.csv',csv([['Fecha','Categoría','Detalle','Monto','Pago','Km','Litros'],...S.gastos.slice().sort((x,y)=>(x.fecha||'').localeCompare(y.fecha||'')).map(g=>[g.fecha,g.cat,g.detalle,g.monto,g.pago,g.km,g.litros])]));
+else if(a==='json')bajar('fletes-respaldo-'+hoy()+'.json',JSON.stringify({viajes:S.viajes,gastos:S.gastos,clientes:S.clientes,arreglos:S.arreglos,camioneta:S.cfg},null,1),'application/json');
+else if(a==='inst'&&dip){dip.prompt();dip.userChoice.finally(()=>{dip=null;$('#inst').hidden=true})}
+else if(a==='trk'&&V()&&V().tok)startTrack(V().tok);else if(a==='trkoff'){stopTrack();render()}});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='fvq'){F.vq=e.target.value;render()}else if(id==='fcq'){F.cq=e.target.value;render()}else if(id==='m_cliente'){const c=S.clientes.find(x=>low(x.nombre)===low(e.target.value));if(c){if(!g('tel')&&c.tel)$('#m_tel').value=c.tel;if(!g('origen')&&c.direccion)$('#m_origen').value=c.direccion}}});
+document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id==='fimp'){const f=e.target.files?.[0];e.target.value='';if(f)importar(f);return}if(id==='fvm')F.vm=v;else if(id==='fve')F.ve=v;else if(id==='fgm')F.gm=v;else if(id==='fgc')F.gc=v;else return;render()});
+
+/* ---------- boot ---------- */
+const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
+let unsubs=[];const PEND={};
+function stat(){const p=Object.values(PEND).some(Boolean);setSt(S.demo?'Modo prueba: falta configurar Firebase (ver LEEME). Se guarda solo en este equipo.':!navigator.onLine?'Sin señal: podés seguir cargando, se sube solo cuando vuelva internet.':p?'Subiendo cambios…':'Todo guardado en la nube')}
+window.addEventListener('online',stat);window.addEventListener('offline',stat);
+function got(k,s){PEND[k]=s.metadata.hasPendingWrites;S.loaded=true;stat();render();resumeTrack()}
+function subscribe(){unsubs.forEach(f=>f());unsubs=[];const er=e=>{console.error(e);setSt(e?.code==='permission-denied'?'Tu usuario no tiene permiso para ver los datos: revisá la lista de emails en firestore.rules.':'Error leyendo datos ('+(e?.code||e)+').')};
+for(const col of ['viajes','gastos','clientes','arreglos'])unsubs.push(FS.onSnapshot(FS.collection(fdb,col),{includeMetadataChanges:true},s=>{S[col]=s.docs.map(d=>({...d.data(),id:d.id}));got(col,s)},er));
+unsubs.push(FS.onSnapshot(FS.doc(fdb,'config','camioneta'),{includeMetadataChanges:true},s=>{S.cfg=s.exists()?s.data():null;got('cfg',s)},er))}
+async function boot(){route();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const C=window.FIREBASE_CONFIG||{};if(!C.apiKey||/PEGAR/.test(C.apiKey)){S.demo=true;lsLoad();S.loaded=true;stat();render();resumeTrack();return}
+try{const [A,AU,F]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore.js')]);FS=F;const app=A.initializeApp(C);const auth=AU.getAuth(app);try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.getFirestore(app)}
+$('#lf').addEventListener('submit',e=>{e.preventDefault();$('#lerr').textContent='';AU.signInWithEmailAndPassword(auth,$('#lemail').value.trim(),$('#lpass').value).catch(x=>{$('#lerr').textContent=/invalid|wrong|not-found|missing-password/.test(x.code)?'Email o contraseña incorrectos.':x.code==='auth/network-request-failed'?'Sin internet: para entrar la primera vez necesitás conexión.':'No se pudo entrar ('+x.code+').'})});
+$('#lolv').addEventListener('click',()=>{const em=$('#lemail').value.trim();if(!em){$('#lerr').textContent='Escribí tu email primero.';return}AU.sendPasswordResetEmail(auth,em).then(()=>{$('#lerr').textContent='Te mandamos un email para cambiar la contraseña.'},()=>{$('#lerr').textContent='No se pudo mandar el email.'})});
+$('#logout').addEventListener('click',()=>{stopTrack();AU.signOut(auth)});
+AU.onAuthStateChanged(auth,u=>{if(u){$('#login').hidden=true;$('#who').textContent=u.email;$('#logout').hidden=false;subscribe()}else{unsubs.forEach(f=>f());unsubs=[];$('#login').hidden=false;$('#logout').hidden=true;$('#who').textContent=''}})}
+catch(e){console.error(e);setSt('No se pudo cargar la app. Si es la primera vez, necesitás internet. Recargá la página.')}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#inst').hidden=false});
+boot();
+}
+</script>
+</body>
+</html>
