@@ -32,6 +32,8 @@ h1{font:italic 800 20px/1 Montserrat,system-ui,sans-serif;text-transform:upperca
 .bd{padding:14px 16px 16px}
 .big{font:italic 800 24px/1.15 Montserrat,system-ui,sans-serif;margin:0 0 6px}
 .rt{color:#46506a}
+.et{font-weight:600;border-left:4px solid #e31b23;padding:2px 10px;margin:4px 0 6px}
+.et:empty{display:none}
 .upd{font-size:15px;color:#46506a;margin-top:6px}
 .upd.warn{color:#c3121a}
 .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -52,6 +54,7 @@ h1{font:italic 800 20px/1 Montserrat,system-ui,sans-serif;text-transform:upperca
   <div class="hd"><div class="b"><img src="logo.png" alt=""><h1>Mini Fletes 1702</h1></div><span class="st" id="st">Cargando…</span></div>
   <div class="bd">
     <p class="big" id="hola">Seguí tu flete</p>
+    <div class="et" id="et"></div>
     <div class="rt" id="rt"></div>
     <div class="upd" id="upd">Conectando con la camioneta…</div>
     <div class="acts" id="acts"></div>
@@ -74,6 +77,7 @@ function initMap(){if(map||!window.L)return;map=L.map('map',{zoomControl:false})
 function draw(){const d=D;if(!d)return;
   const nom=String(d.nombre||'').trim();$('#hola').textContent=nom?'¡Hola '+nom+'!':'Seguí tu flete';
   $('#rt').textContent=[d.origen,d.destino].filter(Boolean).join(' → ');
+  $('#et').textContent=!d.activo?'':d.etapa==='entrega'?'Tu carga ya está en la camioneta, rumbo a '+(d.destino||'destino')+'.':'La camioneta va a buscar tu carga'+(d.origen?' a '+d.origen:'')+'.';
   const acts=[];const w=wa(d.tel);
   if(!d.activo){$('#st').textContent='Entregado';const u=$('#upd');u.className='upd';u.textContent=d.fin?'El viaje terminó '+ago(d.fin)+'. ¡Gracias por elegirnos!':'Este seguimiento ya terminó.';if(mk){map.removeLayer(mk);mk=null}if(ring){map.removeLayer(ring);ring=null}}
   else{const has=d.lat!=null&&d.lng!=null&&d.ts;const stale=has&&Date.now()-d.ts>180000;
