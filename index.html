@@ -258,7 +258,7 @@ const DEF_VENC=[{id:'vtv',nombre:'VTV',fecha:''},{id:'seguro',nombre:'Seguro',fe
 
 const S={caja:null,user:'',viajes:[],gastos:[],clientes:[],arreglos:[],cfg:null,loaded:false};
 let dip=null,view='agenda',FS=null,fdb=null;
-const cfg=()=>{const c=S.cfg||{};return{resenaLink:c.resenaLink||'',reparto:normRep(c.reparto),telEmpresa:c.telEmpresa||TEL_EMPRESA,modelo:c.modelo||'Renault Kangoo 2014',patente:c.patente||'',km:c.km??null,kmFecha:c.kmFecha||'',fijos:Array.isArray(c.fijos)?c.fijos:[],servicios:Array.isArray(c.servicios)?c.servicios:DEF_SERV,vencimientos:Array.isArray(c.vencimientos)?c.vencimientos:DEF_VENC}};
+const cfg=()=>{const c=S.cfg||{};return{...c,resenaLink:c.resenaLink||'',reparto:normRep(c.reparto),telEmpresa:c.telEmpresa||TEL_EMPRESA,modelo:c.modelo||'Renault Kangoo 2014',patente:c.patente||'',km:c.km??null,kmFecha:c.kmFecha||'',fijos:Array.isArray(c.fijos)?c.fijos:[],servicios:Array.isArray(c.servicios)?c.servicios:DEF_SERV,vencimientos:Array.isArray(c.vencimientos)?c.vencimientos:DEF_VENC}};
 const kmAct=()=>{let k=+cfg().km||0;for(const v of S.viajes)k=Math.max(k,+v.kmFin||0,+v.kmIni||0);for(const g of S.gastos)k=Math.max(k,+g.km||0);for(const s of cfg().servicios)k=Math.max(k,+s.ultimo||0);return k};
 
 /* ---------- storage ---------- */
@@ -339,7 +339,7 @@ const cliDe=v=>S.clientes.find(c=>c.id===v.clienteId)||S.clientes.find(c=>low(c.
 const viajesDe=c=>S.viajes.filter(v=>v.clienteId?v.clienteId===c.id:low(v.cliente)===low(c.nombre));
 function vClientes(){const q=low(F.cq);let L=S.clientes.slice();if(q)L=L.filter(c=>low([c.nombre,c.tel,c.direccion,c.notas].join(' ')).includes(q));const info=c=>{const vs=viajesDe(c),h=vs.filter(v=>v.estado==='hecho');const ult=vs.map(v=>v.fecha).sort().pop();return{n:h.length,tot:h.reduce((a,v)=>a+(+v.precio||0),0),debe:h.filter(v=>!v.cobrado).reduce((a,v)=>a+(+v.precio||0),0),ult}};const I=new Map(L.map(c=>[c.id,info(c)]));L.sort((a,b)=>(I.get(b.id).ult||'').localeCompare(I.get(a.id).ult||'')||String(a.nombre).localeCompare(String(b.nombre)));
 return `<div class="sh"><h2>Clientes</h2><button class="btn sm pri" data-a="nc">+ Cliente</button></div><div class="flt"><input id="fcq" type="search" placeholder="Buscar por nombre, teléfono, dirección…" value="${esc(F.cq)}"></div>`+(L.length?`<div class="cl">${L.map(c=>{const x=I.get(c.id),wa=waLink(c.tel);return `<div class="cc"><h3>${esc(c.nombre)}</h3><div class="mut">${c.canal?'<span class="tag">'+esc(c.canal)+'</span> ':''}${esc(c.tipo||'Particular')}${c.tel?' · Tel. '+esc(c.tel):''}</div>${c.direccion?`<div>${esc(c.direccion)}</div>`:''}${c.notas?`<div class="mut">${esc(c.notas)}</div>`:''}<div class="nums"><span><b>${x.n}</b> viaje${x.n===1?'':'s'}</span><span><b>${money(x.tot)}</b> facturado</span>${x.debe&&!c.cc?`<span class="dbt">Debe <b>${money(x.debe)}</b></span>`:''}${x.ult?`<span class="mut">Último: ${esc(fL(x.ult))}</span>`:''}</div>${c.cc?(()=>{const e=ccEstado(c);return `<div class="nums"><span class="tag">Cuenta corriente</span>${e.deuda>0?`<span class="dbt">Debe <b>${money(e.deuda)}</b></span>`:'<span>Al día</span>'}${e.vence?`<span class="mut">Vence ${esc(fL(e.vence))}</span>`:''}</div>`})():''}<div class="ac">${c.cc?`<button class="btn sm" data-a="pagcc" data-id="${esc(c.id)}">Registrar pago</button><button class="btn sm" data-a="estcc" data-id="${esc(c.id)}">Estado de cuenta</button>`:''}<button class="btn sm pri" data-a="nvc" data-id="${esc(c.id)}">Nuevo viaje</button><button class="btn sm" data-a="ec" data-id="${esc(c.id)}">Editar</button>${x.n||x.ult?`<button class="btn sm" data-a="vvc" data-id="${esc(c.id)}">Ver viajes</button>`:''}${wa?`<a class="btn sm" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></div>`}).join('')}</div>`:`<div class="empty">${q?'Ningún cliente coincide con la búsqueda.':'Todavía no hay clientes cargados. También se agregan solos cuando cargás un viaje con un nombre nuevo.'}<br><button class="btn pri" data-a="nc">Cargar un cliente</button></div>`)}
-const VIEWS={agenda:vAgenda,viajes:vViajes,clientes:vClientes,gastos:vGastos,caja:vCaja,camioneta:vCamioneta,resumen:()=>vResumen()+vCanales()};
+const VIEWS={agenda:vAgenda,viajes:vViajes,clientes:vClientes,gastos:vGastos,caja:vCaja,camioneta:vCamioneta,resumen:()=>vResumen()+vAds()+vCanales()};
 function render(){drawOdo();drawFigs();drawRoad();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));const ae=document.activeElement,aid=ae?.id,pos=ae?.selectionStart;$('#view').innerHTML=S.loaded?VIEWS[view]():'<div class="empty">Cargando datos…</div>';if(aid&&aid.startsWith('f')&&$('#'+aid)){const e=$('#'+aid);e.focus();try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(x){}}}
 function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:'agenda';render()}
 window.addEventListener('hashchange',route);
@@ -622,6 +622,78 @@ function fDev(n){const L=devGrupos()[n]||[];if(!L.length)return;const ms=[...new
 const opts=[['',`Todo lo pendiente: ${money(sum(''))}`],...ms.slice(0,-1).map(m=>[m,`Hasta ${mesNom(m)}: ${money(sum(m))}`])];
 openM({title:'Transferencia a '+n,ok:'Registrar',body:`<p class="fl w" style="color:var(--ink)">Registrá la plata que le devolviste a ${esc(n)} por los gastos que pagó con su tarjeta. Sale de la caja de la empresa.</p>`+sel('hasta','Qué le devolviste',opts,prev.length&&prev.length<ms.length?prev[prev.length-1]:'',1)+sel('cta','De dónde salió',[['cta','Cuenta (transferencia)'],['ef','Efectivo']],'cta')+inp('fecha','Fecha','date',hoy()),
 onSave:async()=>{const h=g('hasta'),gs=L.filter(x=>!h||mes(x.fecha)<=h),tot=gs.reduce((a,x)=>a+(+x.monto||0),0);if(!gs.length)return bad('No hay gastos para devolver.');const f=g('fecha')||hoy(),id=uid();addMovs({id,tipo:'reintegro',cta:g('cta'),monto:tot,socio:n,fecha:f,ts:Date.now(),gastos:gs.map(x=>x.id),det:`Devolución a ${n} · gastos con su tarjeta (${gs.length})`,por:S.user||''});for(const x of gs)await put('gastos',{...x,reint:id,reintFecha:f,editado:Date.now()});toast(`Registrado: ${money(tot)} a ${n}`)}})}
+
+/* ---------- Google Ads (script de Ads → planilla publicada como CSV) ---------- */
+const ADS_SCRIPT=`// Mini Fletes 1702 · manda los datos de Google Ads a una planilla que lee la app
+// La primera vez dejá PLANILLA vacío: el script crea la planilla y te muestra el link en "Registros".
+var PLANILLA = '';
+
+function main() {
+  var tz = AdsApp.currentAccount().getTimeZone();
+  var f = function (d) { return Utilities.formatDate(d, tz, 'yyyy-MM-dd'); };
+  var hoy = new Date(), desde = new Date(hoy.getTime() - 120 * 86400000);
+  var q = "SELECT segments.date, campaign.name, metrics.cost_micros, metrics.clicks, metrics.impressions, " +
+          "metrics.phone_calls, metrics.conversions FROM campaign " +
+          "WHERE segments.date BETWEEN '" + f(desde) + "' AND '" + f(hoy) + "'";
+  var filas = [['fecha', 'campana', 'costo', 'clics', 'impresiones', 'llamadas', 'conversiones']];
+  var it = AdsApp.search(q);
+  while (it.hasNext()) {
+    var r = it.next(), m = r.metrics || {};
+    filas.push([r.segments.date, r.campaign.name, Math.round((+m.costMicros || 0) / 10000) / 100,
+                +m.clicks || 0, +m.impressions || 0, +m.phoneCalls || 0, Math.round((+m.conversions || 0) * 100) / 100]);
+  }
+  var ss = PLANILLA ? SpreadsheetApp.openByUrl(PLANILLA) : SpreadsheetApp.create('Mini Fletes 1702 - Google Ads');
+  var hoja = ss.getSheetByName('datos') || ss.insertSheet('datos');
+  hoja.clearContents();
+  hoja.getRange(1, 1, filas.length, 1).setNumberFormat('@');
+  hoja.getRange(1, 9, 2, 1).setNumberFormat('@');
+  hoja.getRange(1, 1, filas.length, 7).setValues(filas);
+  hoja.getRange(1, 9, 2, 1).setValues([['actualizado'], [Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm')]]);
+  if (!PLANILLA) Logger.log('Planilla creada: ' + ss.getUrl() + '  <- copiá este link y pegalo arriba, en PLANILLA');
+  Logger.log('Listo: ' + (filas.length - 1) + ' filas');
+}
+`;
+const ADS_LS='mf-ads';
+let ADS=(()=>{try{return JSON.parse(localStorage.getItem(ADS_LS)||'null')}catch(e){return null}})()||{rows:[],upd:'',ts:0,err:''};
+const adsCfg=()=>{const c=S.cfg||{};return{url:c.adsCsv||'',auto:c.adsAuto!==false,imp:c.adsImp!=null?+c.adsImp:21,desde:c.adsDesde||''}};
+function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=ch}if(f!==''||row.length){row.push(f);R.push(row)}return R}
+const nAds=x=>{x=String(x||'').trim();if(!x)return 0;if(x.includes(',')&&!x.includes('.'))x=x.replace(',','.');else if(x.includes(',')&&x.includes('.'))x=x.replace(/\./g,'').replace(',','.');return +x||0};
+let adsBusy=false;
+async function adsLoad(force){const a=adsCfg();if(!a.url||adsBusy)return;if(!force&&Date.now()-(ADS.ts||0)<20*60000){adsSync();return}adsBusy=true;
+try{const r=await fetch(a.url+(a.url.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(/^\s*</.test(t))throw new Error('La planilla no está publicada como CSV');
+const R=parseCSV(t);const H=(R[0]||[]).map(x=>low(x));const ix=k=>H.indexOf(k);if(ix('fecha')<0||ix('costo')<0)throw new Error('La planilla no tiene las columnas del script');const iu=ix('actualizado');
+const fx=v=>{v=String(v||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);return m?m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]):''};const rows=R.slice(1).filter(x=>fx(x[ix('fecha')])).map(x=>({f:fx(x[ix('fecha')]),c:x[ix('campana')]||'',costo:nAds(x[ix('costo')]),clics:nAds(x[ix('clics')]),imp:nAds(x[ix('impresiones')]),ll:nAds(x[ix('llamadas')]),conv:nAds(x[ix('conversiones')])}));
+ADS={rows,upd:iu>=0&&R[1]?R[1][iu]||'':'',ts:Date.now(),err:''}}catch(e){ADS={...ADS,ts:Date.now(),err:String(e.message||e)}}finally{adsBusy=false}
+try{localStorage.setItem(ADS_LS,JSON.stringify(ADS))}catch(e){}adsSync();if(view==='resumen')render()}
+const adsMes=m=>{const L=ADS.rows.filter(r=>r.f.slice(0,7)===m);return{costo:L.reduce((a,r)=>a+r.costo,0),clics:L.reduce((a,r)=>a+r.clics,0),imp:L.reduce((a,r)=>a+r.imp,0),ll:L.reduce((a,r)=>a+r.ll,0),conv:L.reduce((a,r)=>a+r.conv,0),L}};
+let adsGastosOk=false;
+function adsSync(){const a=adsCfg();if(!a.auto||!a.desde||!ADS.rows.length||!adsGastosOk||!S.loaded)return;const ms=[...new Set(ADS.rows.map(r=>r.f.slice(0,7)))].filter(m=>m>=a.desde);
+for(const m of ms){const tot=Math.round(adsMes(m).costo*(1+a.imp/100));if(tot<=0)continue;const id='ads-'+m,ex=S.gastos.find(x=>x.id===id);if(ex&&(ex.reint||ex.manual||+ex.monto===tot))continue;
+put('gastos',{...(ex||{}),id,fecha:m+'-01',cat:'Publicidad',canal:'Google',monto:tot,pago:ex?ex.pago:tarjDef(),detalle:`Google Ads ${mesNom(m)} (automático${a.imp?', con '+a.imp+'% de impuestos':''})`,km:null,litros:null,auto:true,editado:Date.now()})}}
+function vAds(){const a=adsCfg(),t=hoy(),m=F.am||t.slice(0,7);let h=`<div class="sh" id="s-ads"><h2>Google Ads</h2><div class="qa">${a.url?`<select id="fam" aria-label="Mes" style="width:auto">${[...new Set([t.slice(0,7),...ADS.rows.map(r=>r.f.slice(0,7))])].sort().reverse().slice(0,4).map(x=>`<option value="${x}" ${x===m?'selected':''}>${mesNom(x)}</option>`).join('')}</select><button class="btn sm" data-a="adsup">Actualizar</button>`:''}<button class="btn sm ${a.url?'':'pri'}" data-a="adscfg">${a.url?'Configurar':'Conectar Google Ads'}</button></div></div>`;
+if(!a.url)return h+`<div class="empty">Conectá la cuenta de Google Ads para ver acá cuánto se gasta por día y por mes, los clics y llamadas de cada campaña, cuánto cuesta conseguir cada viaje de Google, y para que el gasto se cargue solo.<br><button class="btn pri" data-a="adscfg">Conectar Google Ads</button></div>`;
+if(ADS.err&&!ADS.rows.length)return h+`<div class="empty">No se pudo leer la planilla de Google Ads: ${esc(ADS.err)}.<br>Revisá que esté publicada como CSV (Archivo → Compartir → Publicar en la Web).</div>`;
+const M=adsMes(m),imp=1+a.imp/100,gTot=Math.round(M.costo*imp),hoyC=ADS.rows.filter(r=>r.f===t).reduce((x,r)=>x+r.costo,0);
+const vs=S.viajes.filter(v=>v.estado==='hecho'&&mes(v.fecha)===m),vg=vs.filter(v=>v.canal==='Google'),facG=vg.reduce((x,v)=>x+(+v.precio||0),0);
+const pagos=new Set(S.gastos.filter(g=>g.cat==='Publicidad'&&g.canal&&mes(g.fecha)>=diaMas(m+'-01',-90).slice(0,7)).map(g=>g.canal));pagos.add('Google');const vp=vs.filter(v=>pagos.has(v.canal));
+h+=`<div class="kv"><div><b>${money(hoyC*imp)}</b><span>Gastado hoy${a.imp?' (con impuestos)':''}</span></div><div><b>${money(gTot)}</b><span>Gastado en ${esc(mesNom(m))}${a.imp?' (con '+a.imp+'% de impuestos)':''}</span></div><div><b>${num(M.clics)}</b><span>Clics${M.clics?' · '+money(M.costo*imp/M.clics)+' cada uno':''}</span></div><div><b>${num(M.ll)}</b><span>Llamadas desde los anuncios</span></div></div>`;
+h+=`<div class="kv"><div><b>${vg.length}</b><span>Viajes hechos que vinieron de Google</span></div><div><b>${vg.length?money(gTot/vg.length):'—'}</b><span>Costo de conseguir cada viaje</span></div><div><b>${money(facG)}</b><span>Facturado por esos viajes</span></div><div><b style="color:${gTot?(facG>=gTot?'var(--grn)':'var(--red)'):'inherit'}">${gTot?(facG/gTot).toFixed(1).replace('.',',')+'x':'—'}</b><span>Retorno: facturado por cada $1 de Ads</span></div></div>`;
+h+=`<p class="note"><b>${vp.length} de ${vs.length}</b> viajes hechos en ${esc(mesNom(m))} vinieron de canales donde pagan publicidad (${esc([...pagos].join(', '))})${vs.length?' · '+Math.round(vp.length/vs.length*100)+'%':''}. ${M.clics+M.ll?`De ${num(M.clics)} clics y ${num(M.ll)} llamadas salieron ${vg.length} viaje${vg.length===1?'':'s'} de Google.`:''} En los viajes elegí bien el origen "Google" para que esto sea preciso.</p>`;
+const dias=[];for(let i=13;i>=0;i--){const d=diaMas(t,-i);dias.push([d,ADS.rows.filter(r=>r.f===d).reduce((x,r)=>x+r.costo,0)*imp])}const mx=Math.max(1,...dias.map(d=>d[1]));
+h+=`<div class="bars">${dias.map(([d,v])=>`<div class="row"><span>${esc(fD(d))}</span><div class="tr"><div class="rd" style="width:${(v/mx*100).toFixed(1)}%"></div></div><span class="v">${money(v)}</span></div>`).join('')}</div>`;
+const C={};for(const r of M.L){const x=C[r.c]=C[r.c]||{c:r.c,costo:0,clics:0,ll:0,conv:0};x.costo+=r.costo;x.clics+=r.clics;x.ll+=r.ll;x.conv+=r.conv}const CL=Object.values(C).sort((x,y)=>y.costo-x.costo);
+if(CL.length)h+=`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Campaña</th><th class="n">Gasto</th><th class="n">Clics</th><th class="n">Por clic</th><th class="n">Llamadas</th><th class="n">Conversiones</th></tr></thead><tbody>${CL.map(x=>`<tr><td>${esc(x.c)}</td><td class="n">${money(x.costo*imp)}</td><td class="n">${num(x.clics)}</td><td class="n">${x.clics?money(x.costo*imp/x.clics):'–'}</td><td class="n">${num(x.ll)}</td><td class="n">${x.conv?String(x.conv).replace('.',','):'–'}</td></tr>`).join('')}</tbody></table></div>`;
+h+=`<p class="note">${ADS.upd?'Datos de Google Ads actualizados el '+esc(ADS.upd)+'. ':''}${ADS.err?'Último intento falló: '+esc(ADS.err)+'. ':''}${a.auto&&a.desde?`El gasto de cada mes se carga solo en Gastos → Publicidad (Google), pagado con ${esc(tarjDef().replace('Tarjeta de ','la tarjeta de '))}, desde ${esc(mesNom(a.desde))}.`:'El gasto no se carga solo: activalo en Configurar.'}</p>`;return h}
+function fAds(){const a=adsCfg(),t=hoy().slice(0,7),nx=diaMas(t+'-01',32).slice(0,7);openM({title:'Conectar Google Ads',ok:'Guardar',body:`<div class="fl w" style="display:block;color:var(--ink)"><b>Se hace una sola vez, desde la compu:</b><ol style="margin:6px 0 0;padding-left:20px;line-height:1.5">
+<li>Entrá a <b>ads.google.com</b> → menú <b>Herramientas</b> (la llave) → <b>Acciones masivas</b> → <b>Scripts</b> → botón <b>+</b> → <b>Nuevo script</b>.</li>
+<li>Borrá lo que aparece, pegá el script (botón <b>Copiar script</b>), ponele de nombre "Mini Fletes app" y tocá <b>Autorizar</b> (con la cuenta de Google de ustedes).</li>
+<li>Tocá <b>Ejecutar</b>. En <b>Registros</b> aparece "Planilla creada: https://…". Copiá ese link, pegalo en la línea <code>var PLANILLA = '';</code> entre las comillas y <b>Guardá</b>.</li>
+<li>En la lista de scripts, en <b>Frecuencia</b>, elegí <b>Cada hora</b>.</li>
+<li>Abrí la planilla → <b>Archivo → Compartir → Publicar en la Web</b> → elegí la hoja <b>datos</b> y <b>Valores separados por comas (.csv)</b> → <b>Publicar</b> → copiá el link y pegalo abajo.</li></ol></div>`+
+`<div class="fl w"><div class="qa"><button type="button" class="btn" data-a="adscp">Copiar script</button></div></div>`+inp('adsCsv','Link de la planilla publicada (CSV)','url',a.url,1,{placeholder:'https://docs.google.com/spreadsheets/d/e/…/pub?…output=csv'})+
+sel('adsAuto','Cargar el gasto de Google Ads solo, todos los meses',[['si','Sí, cargarlo solo en Gastos → Publicidad'],['no','No, lo cargo a mano']],a.auto?'si':'no')+sel('adsDesde','Desde qué mes',[[t,mesNom(t)+' (este mes)'],[nx,mesNom(nx)+' (el que viene)']],a.desde&&a.desde>=t?a.desde:t)+inp('adsImp','Impuestos que cobra Google sobre el gasto (%)','text',String(a.imp),0,{inputmode:'decimal'})+
+`<p class="note fl w">Google factura el gasto más IVA (21%) y a veces percepciones: ajustá el % para que coincida con lo que llega en el resumen de la tarjeta. Si ya cargaste a mano el gasto de Google Ads de este mes, borralo o elegí "el que viene" para no contarlo dos veces. El link de la planilla publicada solo muestra números de los anuncios, nada de clientes.</p>`,
+onSave:async()=>{const u=g('adsCsv').trim();if(u&&!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u))return bad('El link tiene que ser el de la planilla publicada (empieza con https://docs.google.com/spreadsheets/).');if(u&&!/output=csv/.test(u))return bad('Al publicar elegí "Valores separados por comas (.csv)": el link tiene que terminar en output=csv.');const imp=N(g('adsImp'));const c=cfg();await putCfg({...(S.cfg||{}),...c,adsCsv:u,adsAuto:g('adsAuto')==='si',adsDesde:g('adsDesde'),adsImp:imp==null?21:imp});ADS={rows:[],upd:'',ts:0,err:''};setTimeout(()=>adsLoad(true),300);toast('Google Ads conectado')}})}
 /* ---------- export ---------- */
 const cell=c=>{c=String(c??'');if(/^[=+@]/.test(c))c="'"+c;return /[;"\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
 const csv=rows=>'﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
@@ -639,6 +711,8 @@ if(a==='cpf'&&V()){const d=facDatos(V()),k=t.dataset.k;const txt=k==='todo'?facT
 if(a==='sec'){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});return}
 if(a==='cargk'&&V()){fCargar(V());return}if(a==='res'&&V()){fResena(V());return}
 if(a==='rec'){fRec(t.dataset.d);return}
+if(a==='adscfg'){fAds();return}if(a==='adsup'){toast('Actualizando Google Ads…');adsLoad(true);return}
+if(a==='adscp'){navigator.clipboard.writeText(ADS_SCRIPT).then(()=>toast('Script copiado: pegalo en Google Ads'),()=>toast('No se pudo copiar'));return}
 if(a==='dev'){fDev(t.dataset.n);return}
 if(a==='devc'){navigator.clipboard.writeText(devTxt(t.dataset.n)).then(()=>toast('Detalle copiado'),()=>toast('No se pudo copiar'));return}
 if(a==='godev'){location.hash='caja';setTimeout(()=>document.getElementById('s-dev')?.scrollIntoView({behavior:'smooth',block:'start'}),150);return}
@@ -663,20 +737,20 @@ else if(a==='json')bajar('fletes-respaldo-'+hoy()+'.json',JSON.stringify({viajes
 else if(a==='inst'&&dip){dip.prompt();dip.userChoice.finally(()=>{dip=null;$('#inst').hidden=true})}
 else if(a==='trk'&&V()&&V().tok)startTrack(V().tok);else if(a==='trkoff'){stopTrack();render()}});
 document.addEventListener('input',e=>{const id=e.target.id;if(MS&&MS.draft&&id&&id.startsWith('m_'))saveDraft();if(id==='fvq'){F.vq=e.target.value;render()}else if(id==='fcq'){F.cq=e.target.value;render()}else if(id==='m_msg'){const w=$('#m_wa');if(w)w.href=w.dataset.base+'?text='+encodeURIComponent(e.target.value)}else if(id==='m_cliente'){const c=S.clientes.find(x=>low(x.nombre)===low(e.target.value));if(c){if(!g('tel')&&c.tel)$('#m_tel').value=c.tel;if(!g('canal')&&$('#m_canal')){$('#m_canal').value=viajesDe(c).some(v=>v.estado==='hecho')?'Cliente que repite':(CANALES.includes(c.canal)?c.canal:'')}if(!g('origen')&&c.direccion)$('#m_origen').value=c.direccion}}});
-document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(MS&&MS.draft&&id&&id.startsWith('m_')&&!id.startsWith('m_fot'))saveDraft();if(id==='fimp'){const f=e.target.files?.[0];e.target.value='';if(f)importar(f);return}if(id.startsWith('m_foto_')||id.startsWith('m_fotg_')){const k=id.slice(7),inp_=e.target,f=inp_.files&&inp_.files[0];if(!f)return;const ms=MS;toast('Procesando la foto…');comprimir(f).then(d=>{if(ms&&MS===ms)setFoto(k,d)},err=>{console.error(err);toast('No se pudo leer la foto. Probá con "Elegir de la galería".')}).finally(()=>{try{inp_.value=''}catch(x){}});return}if(id==='fcd'){F.cd=v;render();return}if(id==='fcp'){F.cp=v;render();return}if(id==='frm'){F.rm=v;render();return}if(id==='fvm')F.vm=v;else if(id==='fve')F.ve=v;else if(id==='fgm')F.gm=v;else if(id==='fgc')F.gc=v;else return;render()});
+document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(MS&&MS.draft&&id&&id.startsWith('m_')&&!id.startsWith('m_fot'))saveDraft();if(id==='fimp'){const f=e.target.files?.[0];e.target.value='';if(f)importar(f);return}if(id.startsWith('m_foto_')||id.startsWith('m_fotg_')){const k=id.slice(7),inp_=e.target,f=inp_.files&&inp_.files[0];if(!f)return;const ms=MS;toast('Procesando la foto…');comprimir(f).then(d=>{if(ms&&MS===ms)setFoto(k,d)},err=>{console.error(err);toast('No se pudo leer la foto. Probá con "Elegir de la galería".')}).finally(()=>{try{inp_.value=''}catch(x){}});return}if(id==='fcd'){F.cd=v;render();return}if(id==='fcp'){F.cp=v;render();return}if(id==='fam'){F.am=v;render();return}if(id==='frm'){F.rm=v;render();return}if(id==='fvm')F.vm=v;else if(id==='fve')F.ve=v;else if(id==='fgm')F.gm=v;else if(id==='fgc')F.gc=v;else return;render()});
 
 /* ---------- boot ---------- */
 const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
 let unsubs=[];const PEND={};
 function stat(){const p=Object.values(PEND).some(Boolean);setSt(S.demo?'Modo prueba: falta configurar Firebase (ver LEEME). Se guarda solo en este equipo.':!navigator.onLine?'Sin señal: podés seguir cargando, se sube solo cuando vuelva internet.':p?'Subiendo cambios…':'Todo guardado en la nube')}
 window.addEventListener('online',stat);window.addEventListener('offline',stat);
-function got(k,s){PEND[k]=s.metadata.hasPendingWrites;S.loaded=true;stat();render();resumeTrack();if(k==='viajes')setTimeout(restoreDraft,300);if(k==='gastos'||k==='cfg')tryFijos(k,s)}
+function got(k,s){PEND[k]=s.metadata.hasPendingWrites;S.loaded=true;stat();render();resumeTrack();if(k==='viajes')setTimeout(restoreDraft,300);if(k==='gastos'||k==='cfg')tryFijos(k,s);if(k==='gastos'&&!s.metadata.fromCache)adsGastosOk=true;if(k==='cfg'||k==='gastos')setTimeout(()=>adsLoad(false),500)}
 function subscribe(){unsubs.forEach(f=>f());unsubs=[];const er=e=>{console.error(e);setSt(e?.code==='permission-denied'?'Tu usuario no tiene permiso para ver los datos: revisá la lista de emails en firestore.rules.':'Error leyendo datos ('+(e?.code||e)+').')};
 for(const col of ['viajes','gastos','clientes','arreglos'])unsubs.push(FS.onSnapshot(FS.collection(fdb,col),{includeMetadataChanges:true},s=>{S[col]=s.docs.map(d=>({...d.data(),id:d.id}));got(col,s)},er));
 unsubs.push(FS.onSnapshot(FS.doc(fdb,'config','caja'),{includeMetadataChanges:true},s=>{S.caja=s.exists()?s.data():null;got('caja',s)},er));
 unsubs.push(FS.onSnapshot(FS.doc(fdb,'config','camioneta'),{includeMetadataChanges:true},s=>{S.cfg=s.exists()?s.data():null;got('cfg',s)},er))}
 async function boot(){route();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const C=window.FIREBASE_CONFIG||{};if(!C.apiKey||/PEGAR/.test(C.apiKey)){S.demo=true;lsLoad();S.loaded=true;stat();render();resumeTrack();fijosHechos=true;genFijos();setTimeout(restoreDraft,300);return}
+const C=window.FIREBASE_CONFIG||{};if(!C.apiKey||/PEGAR/.test(C.apiKey)){S.demo=true;lsLoad();S.loaded=true;adsGastosOk=true;setTimeout(()=>adsLoad(false),300);stat();render();resumeTrack();fijosHechos=true;genFijos();setTimeout(restoreDraft,300);return}
 try{const [A,AU,F]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore.js')]);FS=F;const app=A.initializeApp(C);const auth=AU.getAuth(app);try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.getFirestore(app)}
 $('#lf').addEventListener('submit',e=>{e.preventDefault();$('#lerr').textContent='';AU.signInWithEmailAndPassword(auth,$('#lemail').value.trim(),$('#lpass').value).catch(x=>{$('#lerr').textContent=/invalid|wrong|not-found|missing-password/.test(x.code)?'Email o contraseña incorrectos.':x.code==='auth/network-request-failed'?'Sin internet: para entrar la primera vez necesitás conexión.':'No se pudo entrar ('+x.code+').'})});
 $('#lolv').addEventListener('click',()=>{const em=$('#lemail').value.trim();if(!em){$('#lerr').textContent='Escribí tu email primero.';return}AU.sendPasswordResetEmail(auth,em).then(()=>{$('#lerr').textContent='Te mandamos un email para cambiar la contraseña.'},()=>{$('#lerr').textContent='No se pudo mandar el email.'})});
