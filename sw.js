@@ -1,5 +1,5 @@
 // Guarda la app en el celu para que abra sin señal.
-const V = 'minifletes-v1';
+const V = 'minifletes-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './logo.png', './icon-192.png', './icon-512.png'];
 const CDN = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -17,7 +17,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin === location.origin) {
     // Primero internet (para tener siempre la última versión); si no hay señal, lo guardado.
-    e.respondWith(fetch(r).then(res => {
+    // cache: 'no-cache' = siempre pregunta al servidor si hay versión nueva (sin esperar los 10 min de GitHub).
+    e.respondWith(fetch(r, {cache: 'no-cache'}).then(res => {
       if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
       return res;
     }).catch(() => caches.match(r, {ignoreSearch: true}).then(x => x || caches.match('./index.html'))));
